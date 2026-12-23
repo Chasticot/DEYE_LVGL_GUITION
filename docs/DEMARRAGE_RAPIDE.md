@@ -1,14 +1,14 @@
-# Deye Monitor - Les premières mesures
+# Moniteur Énergie - Les premières mesures
 
-**Fiche de démarrage rapide - 13 novembre 2026.** Wi-Fi, logger, vérification : les seuls réglages nécessaires pour commencer. [Fiche PDF à imprimer](pdf/DEMARRAGE_RAPIDE.pdf) · [Pas à pas en images](DEMARRAGE_SIMPLE.md).
+**Fiche de démarrage rapide - 23 décembre 2026.** Wi-Fi, logger, vérification : les seuls réglages nécessaires pour commencer. [Fiche PDF à imprimer](pdf/DEMARRAGE_RAPIDE.pdf) · [Pas à pas en images](DEMARRAGE_SIMPLE.md).
 
 [Voir la fenêtre de premier démarrage](images/demarrage/premier-demarrage.png) : capture du simulateur avec configuration vierge, pas un essai sur installation réelle.
 
 ## 1. Connecter le Wi-Fi
 
-Alimenter l’écran avec l’alimentation prévue pour sa variante. Dans la fenêtre **DÉMARRAGE RAPIDE**, toucher **1. WIFI** : **SCAN**, réseau de la maison en **2,4 GHz**, mot de passe, **SAUVEGARDER**. Attendre le redémarrage et l’état **Wi-Fi : connecté**.
+Alimenter l’écran avec l’alimentation prévue pour sa variante. **Écran 16 Mo (version 6) :** suivre l’assistant de mise en service, qui pose les mêmes questions dans l’ordre. **Écran 4 Mo (version 4) :** dans la fenêtre **DÉMARRAGE RAPIDE**, toucher **1. WIFI** : **SCAN**, réseau de la maison en **2,4 GHz**, mot de passe, **SAUVEGARDER**. Attendre le redémarrage et l’état **Wi-Fi : connecté**.
 
-La fenêtre est ajoutée à la préparation du firmware ; sa présence dépend de la version installée. Si elle n’apparaît pas, passer par **Réglages > Réseau / Heure > Wi-Fi / Réseau**. Le logger doit être joignable sur le même réseau local. Éviter le Wi-Fi invité isolé.
+Si la fenêtre n’apparaît pas, passer par **Réglages > Réseau / Heure > Wi-Fi / Réseau**. Le logger doit être joignable sur le même réseau local. Éviter le Wi-Fi invité isolé.
 
 ## 2. Relier le logger
 
@@ -28,7 +28,7 @@ Conserver l’unité proposée **1** si l’installation utilise cette valeur ; 
 
 Dans **MON ONDULEUR**, choisir la référence complète de l’étiquette, suffixes compris, puis appliquer. Toucher **VOIR MESURES**. Comparer au même instant **PV, batterie, maison et réseau** avec l’afficheur du DEYE. **0,75 kW = 750 W.** Les valeurs doivent rester actualisées ; une connexion Wi-Fi seule ne suffit pas.
 
-Avec le nouveau démarrage guidé, revenir par **Installation > Démarrage rapide**, cocher **Modèle choisi, mesures comparées au DEYE**, puis **TERMINER**. Le bouton attend des lectures récentes. **PLUS TARD** permet de continuer ; la fenêtre reviendra au prochain démarrage tant que la configuration n’est pas validée. Les écrans déjà configurés gardent leurs réglages lors d’une OTA compatible.
+Revenir par **Installation > Démarrage rapide**, cocher **Modèle choisi, mesures comparées au DEYE**, puis **TERMINER**. Le bouton attend des lectures récentes. **PLUS TARD** permet de continuer ; la fenêtre reviendra au prochain démarrage tant que la configuration n’est pas validée. Les écrans déjà configurés gardent leurs réglages lors d’une OTA compatible.
 
 ## Si les mesures n’arrivent pas
 
@@ -36,4 +36,4 @@ Avec le nouveau démarrage guidé, revenir par **Installation > Démarrage rapid
 
 **Deux IP à ne pas confondre :** IP du **logger** dans la connexion ; IP de **l’écran** dans le navigateur, précédée de **http://**. Sans box, suivre le [mode direct au logger](MISE_A_JOUR_ECRAN_GITHUB.md#connexion-directe-au-logger-sans-box).
 
-Pour l’assistance : version écran, référence DEYE, modèle du logger, réseau choisi, message exact et photos simultanées des deux afficheurs. Masquer mots de passe et QR d’accès. [FAQ](FAQ_ECRAN.md).
+Pour l’assistance : rapport SAV (page Web **Diagnostic**, à partir de la 6.1.10), version écran, référence DEYE, modèle du logger, réseau choisi, message exact et photos simultanées des deux afficheurs. Masquer mots de passe et QR d’accès. [FAQ](FAQ_ECRAN.md).

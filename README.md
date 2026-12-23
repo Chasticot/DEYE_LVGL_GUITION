@@ -1,35 +1,78 @@
-# Deye Monitor — démarrage, utilisation et mises à jour
+# Moniteur Énergie · compatible Deye
 
-**Notices des bornes et de la veille :** [V2C Trydan / Pro](docs/GUIDE_V2C_TRYDAN_BETA.md) · [Tesla Gen 3 Wi-Fi](docs/GUIDE_TESLA_GEN3_WIFI.md) · [Veille et réveil tactile](docs/GUIDE_VEILLE_HORAIRE.md).
+Un écran tactile qui montre en direct la production solaire, la batterie, la consommation de la maison et le réseau d’un **onduleur hybride Deye**.
 
-> **Premières mesures :** [Démarrage rapide Wi-Fi + logger](docs/DEMARRAGE_RAPIDE.md) · [Fiche PDF à imprimer](docs/pdf/DEMARRAGE_RAPIDE.pdf) · [Pas à pas illustré](docs/DEMARRAGE_SIMPLE.md).
+L’écran interroge l’onduleur sur le réseau local, à travers son logger. Il n’a besoin ni de Home Assistant, ni d’un ordinateur allumé, ni d’un compte cloud.
 
-> **Documentation illustrée du 16 novembre 2026 :** [guide des menus](docs/GUIDE_UTILISATEUR_V3.md), [guide PDF](docs/pdf/GUIDE_UTILISATEUR_V3.pdf) et [mémo](docs/RECAP_UTILISATEURS_V3.md).
+<p align="center"><a href="docs/images/presentation/accueil-4-pouces.png"><img src="docs/images/presentation/accueil-4-pouces.png" alt="Tableau de bord de l’écran 4 pouces : production, batterie, consommation et réseau" width="440"></a></p>
 
-Deye Monitor affiche les mesures d’un onduleur DEYE sur un écran tactile GUITION ESP32-S3 480 × 480. Il fonctionne en local avec un logger compatible, sans Home Assistant ni compte cloud à renseigner dans l’écran.
+**[Première mise en route](docs/DEMARRAGE_SIMPLE.md)** · **[Mettre à jour](docs/MISE_A_JOUR_ECRAN_GITHUB.md#mettre-lécran-à-jour)** · **[Nouveautés](docs/NOUVEAUTES.md)** · **[Questions fréquentes](docs/FAQ_ECRAN.md)**
+
+## Quel écran avez-vous ?
+
+| | 4 pouces, version 6 | 10,1 pouces, version 6 | 4 pouces, version 4 |
+| --- | --- | --- | --- |
+| Définition | 480 × 480 | 1280 × 800 | 480 × 480 |
+| Mémoire utilisée | 16 Mo | 16 Mo | 4 Mo |
+| Version actuelle | **6.1.10** | fournie par l’assistance | **4.10.4**, dernière version |
+| Évolution | nouvelles fonctions | nouvelles fonctions | corrections seulement |
+| Mise à jour | par Wi-Fi, depuis l’écran | par USB, avec l’assistance | passer en version 6, par USB |
+| Fichiers | [Dépôt 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo) | fournis par l’assistance | [Fichiers 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) |
+
+Le numéro affiché dans **Réglages → Système → Mise à jour** commence par **4** ou par **6**. Les fichiers des deux versions ne sont pas interchangeables.
+
+**Votre écran est en version 4 ?** Elle ne reçoit plus de nouvelles fonctions. Le passage en version 6 est un nouveau partitionnement de la mémoire : il augmente les capacités de l’écran et permet d’ajouter plus de fonctions. Il se fait une seule fois, par USB, avec une configuration neuve pour éviter les conflits avec les anciens réglages. [Préparer le passage en version 6](docs/MISE_A_JOUR_ECRAN_GITHUB.md#passer-de-la-version-4-à-la-version-6)
+
+## Ce que l’écran sait faire
+
+- **Suivre l’installation en direct** : production PV par voie, batterie (charge, tension, courant, puissance), maison, réseau, injection et soutirage du jour.
+- **Comparer la production à la prévision** : courbes d’aujourd’hui et de demain, jusqu’à huit expositions de panneaux, sans compte ni clé à saisir.
+- **Ajouter d’autres sources solaires** : jusqu’à quatre passerelles de micro-onduleurs ou onduleurs secondaires (PV5 à PV8), dont Hoymiles, APsystems, Enphase et Sofar. [Matériels et limites](docs/GUIDE_MICRO_SD_SOFAR.md)
+- **Piloter la recharge de la voiture** : VE-Tronic WB-01 avec sa passerelle, [V2C Trydan / Pro](docs/GUIDE_V2C_TRYDAN_BETA.md), borne Deye SUN-EVSE (bêta). La [Tesla Gen 3 Wi-Fi](docs/GUIDE_TESLA_GEN3_WIFI.md) est suivie sans être commandée.
+- **Gérer les tarifs et la batterie** : heures creuses, couleurs Tempo, tableau Time of Use de l’onduleur, charge anticipée avant une journée peu ensoleillée ou un jour rouge.
+- **Commander un relais** sur les écrans 4 pouces qui en ont un, avec une ou deux conditions.
+- **Garder l’historique** sur carte microSD et le consulter depuis un téléphone.
+- **Se régler depuis un navigateur** : la page Web de l’écran reprend les réglages, les sauvegardes et le diagnostic.
+
+La version 6 ajoute les vues Maison solaire, Flux en direct et Journée solaire, un assistant de mise en service, la borne Deye en LoRa + Wi-Fi, la remise à zéro depuis le menu et un mode démo. [Comparer les versions](docs/NOUVEAUTES.md#ce-que-contient-chaque-série)
 
 <!-- galerie-sombre-debut -->
 ## Le projet en images — mode sombre
 
-Interface **4.9.2** sur écran 480 × 480. Captures rendues depuis le firmware avec des données de démonstration ; les valeurs, adresses et états ne décrivent pas une installation réelle. Cliquer sur une image pour l’agrandir.
+Images rendues par le logiciel des écrans avec des données simulées. Les valeurs et les adresses ne décrivent pas une installation réelle. Cliquer sur une image pour l’agrandir.
 
-<p align="center"><a href="docs/images/presentation/dashboard-sombre.png"><img src="docs/images/presentation/dashboard-sombre.png" alt="Tableau de bord principal — mode sombre" width="480"></a><br><em>Tableau de bord principal</em></p>
+### Écran 4 pouces
 
 <table>
 <tr>
-<td align="center"><a href="docs/images/presentation/reglages-sombre.png"><img src="docs/images/presentation/reglages-sombre.png" alt="Les six rubriques de réglages — mode sombre" width="250"></a><br><em>Les six rubriques de réglages</em></td>
-<td align="center"><a href="docs/images/presentation/installation-sombre.png"><img src="docs/images/presentation/installation-sombre.png" alt="Installation et sources solaires — mode sombre" width="250"></a><br><em>Installation et sources solaires</em></td>
-<td align="center"><a href="docs/images/presentation/pilotage-sombre.png"><img src="docs/images/presentation/pilotage-sombre.png" alt="Recharge, tarifs et batterie — mode sombre" width="250"></a><br><em>Recharge, tarifs et batterie</em></td>
+<td align="center"><a href="docs/images/presentation/maison-solaire-4-pouces.png"><img src="docs/images/presentation/maison-solaire-4-pouces.png" alt="Vue Maison solaire" width="250"></a><br><em>Maison solaire (version 6)</em></td>
+<td align="center"><a href="docs/images/presentation/flux-4-pouces.png"><img src="docs/images/presentation/flux-4-pouces.png" alt="Vue Flux en direct" width="250"></a><br><em>Flux en direct (version 6)</em></td>
+<td align="center"><a href="docs/images/presentation/journee-solaire-4-pouces.png"><img src="docs/images/presentation/journee-solaire-4-pouces.png" alt="Vue Journée solaire en mode démo" width="250"></a><br><em>Journée solaire, en mode démo (version 6)</em></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/images/presentation/prevision-sombre.png"><img src="docs/images/presentation/prevision-sombre.png" alt="Prévisions solaires et courbes — mode sombre" width="250"></a><br><em>Prévisions solaires et courbes</em></td>
-<td align="center"><a href="docs/images/presentation/expositions-sombre.png"><img src="docs/images/presentation/expositions-sombre.png" alt="Jusqu’à huit expositions solaires — mode sombre" width="250"></a><br><em>Jusqu’à huit expositions solaires</em></td>
-<td align="center"><a href="docs/images/presentation/historique-sombre.png"><img src="docs/images/presentation/historique-sombre.png" alt="Historique et carte microSD — mode sombre" width="250"></a><br><em>Historique et carte microSD</em></td>
+<td align="center"><a href="docs/images/menus/prevision-mesure-sombre.png"><img src="docs/images/menus/prevision-mesure-sombre.png" alt="Prévision solaire d’aujourd’hui et de demain" width="250"></a><br><em>Prévision et production mesurée</em></td>
+<td align="center"><a href="docs/images/menus/borne-deye-sombre.png"><img src="docs/images/menus/borne-deye-sombre.png" alt="Recharge de la voiture avec une borne Deye" width="250"></a><br><em>Borne Deye en LoRa + Wi-Fi (version 6)</em></td>
+<td align="center"><a href="docs/images/menus/relais-condition-2-sombre.png"><img src="docs/images/menus/relais-condition-2-sombre.png" alt="Seconde condition du relais" width="250"></a><br><em>Relais à deux conditions</em></td>
 </tr>
 <tr>
-<td align="center"><a href="docs/images/presentation/tou-sombre.png"><img src="docs/images/presentation/tou-sombre.png" alt="Time of Use de l’onduleur — mode sombre" width="250"></a><br><em>Time of Use de l’onduleur</em></td>
-<td align="center"><a href="docs/images/presentation/v2c-sombre.png"><img src="docs/images/presentation/v2c-sombre.png" alt="Recharge V2C Trydan / Pro — mode sombre" width="250"></a><br><em>Recharge V2C Trydan / Pro</em></td>
-<td align="center"><a href="docs/images/presentation/tesla-sombre.png"><img src="docs/images/presentation/tesla-sombre.png" alt="Suivi Tesla Gen 3 Wi-Fi — mode sombre" width="250"></a><br><em>Suivi Tesla Gen 3 Wi-Fi</em></td>
+<td align="center"><a href="docs/images/presentation/tou-sombre.png"><img src="docs/images/presentation/tou-sombre.png" alt="Tableau Time of Use de l’onduleur" width="250"></a><br><em>Time of Use de l’onduleur</em></td>
+<td align="center"><a href="docs/images/presentation/v2c-sombre.png"><img src="docs/images/presentation/v2c-sombre.png" alt="Recharge V2C Trydan / Pro" width="250"></a><br><em>Recharge V2C Trydan / Pro</em></td>
+<td align="center"><a href="docs/images/presentation/reglages-sombre.png"><img src="docs/images/presentation/reglages-sombre.png" alt="Les six rubriques de réglages" width="250"></a><br><em>Les six rubriques de réglages</em></td>
+</tr>
+</table>
+
+### Écran 10,1 pouces
+
+<p align="center"><a href="docs/images/presentation/accueil-10-pouces.png"><img src="docs/images/presentation/accueil-10-pouces.png" alt="Tableau de bord de l’écran 10,1 pouces" width="760"></a><br><em>Tableau de bord</em></p>
+
+<table>
+<tr>
+<td align="center"><a href="docs/images/presentation/maison-solaire-10-pouces.png"><img src="docs/images/presentation/maison-solaire-10-pouces.png" alt="Vue Maison solaire sur 10,1 pouces" width="380"></a><br><em>Maison solaire</em></td>
+<td align="center"><a href="docs/images/presentation/journee-solaire-10-pouces.png"><img src="docs/images/presentation/journee-solaire-10-pouces.png" alt="Vue Journée solaire sur 10,1 pouces" width="380"></a><br><em>Journée solaire</em></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/images/presentation/production-10-pouces.png"><img src="docs/images/presentation/production-10-pouces.png" alt="Production par source sur 10,1 pouces" width="380"></a><br><em>Production par source</em></td>
+<td align="center"><a href="docs/images/presentation/borne-10-pouces.png"><img src="docs/images/presentation/borne-10-pouces.png" alt="Borne de recharge sur 10,1 pouces" width="380"></a><br><em>Borne de recharge</em></td>
 </tr>
 </table>
 <!-- galerie-sombre-fin -->
@@ -38,47 +81,43 @@ Interface **4.9.2** sur écran 480 × 480. Captures rendues depuis le firmware a
 
 ![Le parcours de première utilisation en cinq étapes](docs/images/demarrage/parcours-demarrage.svg)
 
-**La notice est illustrée :** des captures montrent où appuyer, et des schémas expliquent l’alimentation, le réseau, les mesures et les mises à jour. Commencer par le guide si c’est votre premier écran.
+1. [Fiche rapide : Wi-Fi et logger](docs/DEMARRAGE_RAPIDE.md), aussi en [une page à imprimer](docs/pdf/DEMARRAGE_RAPIDE.pdf).
+2. [Bien démarrer, pas à pas](docs/DEMARRAGE_SIMPLE.md), pour un premier écran ou un blocage.
+3. [Guide complet des menus](docs/GUIDE_UTILISATEUR_V3.md), en images, ou en [PDF](docs/pdf/GUIDE_UTILISATEUR_V3.pdf).
+4. [Mémo](docs/RECAP_UTILISATEURS_V3.md) des réglages à garder sous la main.
 
-- **[Première mise en route et guide utilisateur](docs/MISE_A_JOUR_ECRAN_GITHUB.md)** : alimentation, Wi-Fi, modèle, logger, premières mesures.
-- **[Questions fréquentes et dépannage](docs/FAQ_ECRAN.md)** : « DEYE injoignable », connexion directe sans box, IP, GEN, alimentation, encastrement, mises à jour.
-- **[DL1000B-WIFI : activer Modbus TCP](docs/GUIDE_DL1000B_MODBUS_TCP.md)** : captures pas à pas et demande à Deye pour un firmware 1.7.2 minimum.
-- **[Mémo de démarrage](docs/RECAP_UTILISATEURS_V3.md)** : les étapes à garder sous la main.
-- **[Téléchargements et dernière version stable](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest)**.
-
-La dernière version publiée est **4.9.2**, le **16 novembre 2026** : sauvegarde complétée pour PV5 à PV8 et Sofar, correction Time of Use et ressources Web compressées. Les menus et fonctions de la 4.9.1 sont conservés. [Notes 4.9.2](docs/NOTES_4.9.2.md) · [Nouveautés, installation et limites 4.9.2](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/tag/v4.9.2).
-
-**Sauvegarde privée :** en 4.9.2, le JSON inclut aussi les clés et jetons des passerelles PV5 à PV8. Le conserver en lieu sûr et ne pas le partager publiquement. Les mots de passe Wi-Fi, identifiants Web et CSV de la carte SD restent exclus.
-
-La gestion de la microSD (formatage FAT32 confirmé, retrait sécurisé et écritures groupées) et la recharge anticipée avec ou sans Tempo restent disponibles. [Guide de ces fonctions](docs/NOTES_4.8.9.md).
-
-Sur l’écran : **Réglages > Énergie > Historique / carte SD** et **Réglages > Pilotage > Batterie / anticipation**. Sur le Web : **Énergie > Historique et carte SD** et **Pilotage > Time of Use · batterie**. Vérifier les horloges, le mode batterie SOC, le TOU actif et au moins une plage entièrement comprise dans les HC. Les notices Deye présentent un début à 00h00 ou 01h00 selon les modèles ; ce n’est pas une confirmation d’un bug universel.
-
-Les **tableaux de bord LCD et Web restent conservés à l’identique**, ainsi que les six tuiles de réglages. La lecture directe Sossen Tuya 3.5 reste en essai : [procédure et limites 4.8.7](docs/NOTES_4.8.7.md). Les sources Hoymiles, Deye, APsystems, Enphase et Sofar, UTC/heure d’été et les autres fonctions précédentes restent disponibles. [Guide des sources solaires et de la microSD](docs/GUIDE_MICRO_SD_SOFAR.md).
-
-Compilation et tests logiciels réussis. **Les essais physiques du formatage sur microSD et d’un cycle réel de recharge sur Deye restent à réaliser.** L’automatisme de batterie est désactivé par défaut ; vérifier son premier cycle et la restauration des consignes sur le LCD de l’onduleur.
-
-## Prévision solaire en 4.9.2
-
-Depuis la 4.8.5, ouvrir **Réglages > Énergie > Prévision solaire** (dans les anciennes versions : **Configuration > Prévision solaire**) ; renseigner la position et jusqu'à **huit expositions** (puissance, inclinaison et orientation par groupe), puis activer la fonction. Les courbes et totaux sont additionnés ; laisser les groupes inutilisés à 0 kWc. Sans compte ni clé API ; Internet est nécessaire pour recevoir les prévisions.
-
-Toucher **PV auj. / PV dem.** ouvre les deux courbes. Choisir **Aujourd’hui**, **Demain** ou **Alternance** pour le bandeau ; l’alternance est réglable de **1 à 300 secondes**, avec **5 secondes par défaut**.
-
-[Guide illustré de la prévision solaire](docs/GUIDE_PREVISION_SOLAIRE.md) · [Nouveautés et installation de la 4.8.0](docs/GUIDE_UNIFIE_4.8.0.md).
+Notices par sujet : [DL1000B et Modbus TCP](docs/GUIDE_DL1000B_MODBUS_TCP.md) · [prévision solaire](docs/GUIDE_PREVISION_SOLAIRE.md) · [sources PV5 à PV8 et microSD](docs/GUIDE_MICRO_SD_SOFAR.md) · [veille et réveil tactile](docs/GUIDE_VEILLE_HORAIRE.md) · [V2C](docs/GUIDE_V2C_TRYDAN_BETA.md) · [Tesla Gen 3](docs/GUIDE_TESLA_GEN3_WIFI.md).
 
 ## Mettre un écran déjà installé à jour
 
-1. Exporter ses réglages depuis la page Web de l’écran.
-2. Avec Internet et une heure correcte, ouvrir **Réglages > Système > Mise à jour > Vérifier sur GitHub > Installer** depuis la 4.8.5 ; sur les versions précédentes, l’accès est dans **Configuration > Mise à jour**.
-3. Sans ce menu, télécharger le fichier **`_OTA.bin`** de la release adaptée et l’envoyer depuis le formulaire OTA de **l’IP de l’écran**.
-4. Garder l’alimentation jusqu’au redémarrage, puis vérifier version, modèle, logger et mesures.
+1. Exporter les réglages depuis la page Web de l’écran.
+2. Sur l’écran, ouvrir **Réglages → Système → Mise à jour**, lancer la vérification, puis toucher **INSTALLER**.
+3. Laisser l’écran redémarrer. À partir de la 6.1.10, il demande si tout fonctionne : toucher **OK, GARDER CETTE VERSION**. Ne pas couper le courant avant.
 
-Le fichier OTA ne remplace pas une première installation USB. Les archives automatiques **Source code** ne sont pas un programme d’installation. [Procédure complète et récupération USB](docs/MISE_A_JOUR_ECRAN_GITHUB.md#mettre-lécran-à-jour).
+Cette mise à jour reste dans la même version : un écran en version 4 ne reçoit pas la version 6 par Wi-Fi. [Procédure complète, retour à l’ancienne version et récupération USB](docs/MISE_A_JOUR_ECRAN_GITHUB.md#mettre-lécran-à-jour).
 
 ## Compatibilité et anciennes notices
 
-Le modèle de l’onduleur **et** celui du logger comptent. LSW3/LSW5 et LSE disposent de retours de fonctionnement ; **le fonctionnement DL1000B avec notre écran est confirmé par un retour utilisateur**. Pour le DL1000B-WIFI, demander un firmware **1.7.2 minimum**, activer Modbus TCP sur le lien adapté (**Link1 ou Link2**) puis utiliser le port **502**. Un fonctionnement est rapporté sur Link1 : conserver ce choix si les mesures arrivent. [Mode opératoire avec captures et demande à Deye](docs/GUIDE_DL1000B_MODBUS_TCP.md). [Vérifier son matériel](docs/MISE_A_JOUR_ECRAN_GITHUB.md#vérifier-la-compatibilité-avant-de-commencer).
+L’onduleur **et** le logger comptent tous les deux.
 
-Le [guide illustré](docs/GUIDE_UTILISATEUR_V3.md) explique **40 parcours avec 75 captures commentées**, pour la **4.9.2**, avec des captures refaites depuis le code actif. Les [notes 4.7.0](docs/GUIDE_UNIFIE_4.7.0.md) restent disponibles pour les anciennes versions. Les PDF ont été actualisés le **16 novembre 2026** : [guide complet illustré](docs/pdf/GUIDE_UTILISATEUR_V3.pdf) et [mémo de démarrage](docs/pdf/RECAP_UTILISATEURS_V3.pdf). Les noms de fichiers sont conservés pour les anciens liens.
+| Logger | Ce qu’il faut savoir |
+| --- | --- |
+| LSW3 / LSW5 | Port 8899. Fonctionnement confirmé avec ces familles. |
+| LSE | Port 8899. Testé sur LSE3 en Ethernet. |
+| DL1000B-WIFI | Firmware du logger 1.7.2 minimum, Modbus TCP à activer, port 502. [Mode opératoire](docs/GUIDE_DL1000B_MODBUS_TCP.md) |
 
-Ce dépôt public distribue les **binaires OTA**, leurs empreintes SHA-256 et les guides. Les sources du firmware et leur historique restent privés. Les URL existantes des guides sont conservées pour les écrans déjà livrés.
+Le catalogue contient plus de cent références d’onduleurs hybrides Deye, monophasés et triphasés. Certaines sont marquées « à confirmer » : comparer les premières mesures à l’afficheur de l’onduleur. [Vérifier son matériel](docs/MISE_A_JOUR_ECRAN_GITHUB.md#vérifier-la-compatibilité-avant-de-commencer).
+
+Les commandes de la borne Deye en Wi-Fi seul sont en bêta. La charge anticipée de la batterie est désactivée par défaut : surveiller le premier cycle.
+
+Les notes des anciennes versions restent disponibles : [4.9.2](docs/NOTES_4.9.2.md) · [4.9.1](docs/NOTES_4.9.1.md) · [4.9.0](docs/NOTES_4.9.0.md) · [4.8.x](docs/NOTES_4.8.12.md) · [toutes les versions publiées](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases).
+
+## Aide
+
+La [FAQ](docs/FAQ_ECRAN.md) répond aux blocages les plus fréquents. Pour demander de l’aide, préparer la [liste des informations utiles](docs/MISE_A_JOUR_ECRAN_GITHUB.md#demander-de-laide-sans-multiplier-les-échanges). Ne pas publier de mot de passe, de numéro d’appareil ni d’export de réglages.
+
+## À propos de ce dépôt
+
+Ce dépôt distribue les fichiers de mise à jour, leurs empreintes SHA-256 et les guides. Le code source n’est pas publié. Conditions d’utilisation et composants tiers : [NOTICE](NOTICE.md).
+
+Projet indépendant, sans lien avec le fabricant Deye. Les marques citées appartiennent à leurs propriétaires et servent seulement à indiquer la compatibilité.

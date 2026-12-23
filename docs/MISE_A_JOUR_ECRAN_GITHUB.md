@@ -1,14 +1,14 @@
-# Guide utilisateur — Deye Monitor
+# Guide utilisateur — Moniteur Énergie
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
 **Première utilisation ou blocage ?** [Commencer par le parcours débutant illustré](DEMARRAGE_SIMPLE.md) · [PDF pas à pas](pdf/DEMARRAGE_SIMPLE.pdf).
 
-**Documentation mise à jour le 16 novembre 2026 pour la 4.9.2.** [Nouveau guide complet : 40 parcours de menus illustrés](GUIDE_UTILISATEUR_V3.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf).
+**Documentation mise à jour le 23 décembre 2026 pour la version 6.1.10. Dernière version des écrans 4 Mo : 4.10.4.** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md) · [Guide complet des menus](GUIDE_UTILISATEUR_V3.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf).
 
-Le guide suit les six rubriques de la **4.9.2** : Installation, Énergie, Pilotage, Réseau / Heure, Écran et Système. Les captures de Deye Monitor ont été refaites avec le code actif 4.9.2 et des données d’exemple. [Nouveautés 4.9.2](NOTES_4.9.2.md).
+Le guide suit les six rubriques des menus : Installation, Énergie, Pilotage, Réseau / Heure, Écran et Système. Les captures sont rendues par le logiciel de l’écran avec des données d’exemple.
 
-Ce guide explique comment mettre en route et utiliser l’écran Deye Monitor au quotidien. Il concerne l’écran tactile, sa page accessible depuis un téléphone ou un ordinateur et les fonctions optionnelles de recharge.
+Ce guide explique comment mettre en route et utiliser l’écran Moniteur Énergie, appelé Moniteur Énergie dans les anciennes notices, au quotidien. Il concerne l’écran tactile, sa page accessible depuis un téléphone ou un ordinateur et les fonctions optionnelles de recharge.
 
 **Si votre écran affiche déjà les bonnes mesures, vous pouvez l’utiliser directement. Il n’est pas nécessaire de le réinstaller.**
 
@@ -37,6 +37,9 @@ Suivre les étapes dans l’ordre. Chaque étape est détaillée ci-dessous ; le
 - [Régler l’affichage et l’heure](#régler-laffichage-et-lheure).
 - [Ouvrir l’écran sur un téléphone et sauvegarder ses réglages](#ouvrir-lécran-sur-un-téléphone-ou-un-ordinateur).
 - [Mettre l’écran à jour](#mettre-lécran-à-jour).
+- [Passer de la version 4 à la version 6](#passer-de-la-version-4-à-la-version-6).
+- [Revenir à l’ancienne version](#après-linstallation--garder-ou-annuler-la-nouvelle-version).
+- [Remettre les réglages à zéro](#remettre-les-réglages-à-zéro).
 - [Résoudre les problèmes courants](#résoudre-les-problèmes-courants).
 
 ## Vérifier la compatibilité avant de commencer
@@ -80,7 +83,7 @@ Pour l’encastrement, les boîtes rondes courantes ne conviennent pas nécessai
 4. Sauvegarder, puis laisser l’écran redémarrer si demandé.
 5. Revenir dans la page Wi-Fi pour vérifier qu’une adresse IP est affichée. Cette adresse permet aussi d’ouvrir l’écran dans le navigateur d’un téléphone ou d’un ordinateur.
 
-Utiliser un Wi-Fi **2,4 GHz**. Pour changer de réseau, refaire **SCAN**, sélectionner le nouveau nom, renseigner son mot de passe puis **SAUVEGARDER** ; attendre le redémarrage annoncé et vérifier le nom du réseau ainsi que l’IP obtenue.
+Utiliser un Wi-Fi **2,4 GHz**. Depuis les versions 4.10.3 et 6.0.10, l’écran mémorise jusqu’à **cinq réseaux** : **+ AJOUTER** en ajoute un, la flèche change l’ordre et la croix en oublie un. Si le Wi-Fi est perdu, l’écran les essaie dans l’ordre. Sur une version antérieure, refaire **SCAN**, choisir le nouveau nom, saisir son mot de passe puis **SAUVEGARDER**.
 
 L’écran et le module de communication de l’onduleur doivent pouvoir communiquer sur le **même réseau local**. Ils peuvent être sur des points d’accès différents, ou le logger en Ethernet, à condition que ce réseau permette les échanges entre eux. Un répéteur en mode routeur, un réseau invité ou l’isolation des clients peut empêcher la liaison, même si les deux appareils ont accès à Internet. Pour le premier essai, rapprocher l’écran du point d’accès et simplifier le réseau.
 
@@ -210,8 +213,8 @@ Le total instantané en W et le total journalier en kWh sont deux réglages/mesu
 | --- | --- |
 | **PV / solaire** | Production des panneaux solaires. |
 | **PV auj. / PV dem.** | Prévision de l’énergie totale d’aujourd’hui ou de demain, si l’option solaire est activée. Toucher pour ouvrir les courbes. |
-| **Batterie / SOC** | Niveau de charge de la batterie, exprimé en pourcentage. Les autres valeurs indiquent son fonctionnement. |
-| **Réseau** | Échanges d’électricité avec le réseau public. |
+| **Batterie / SOC** | Niveau de charge de la batterie en pourcentage, avec sa tension, son courant en ampères et sa puissance. |
+| **Réseau** | Échanges d’électricité avec le réseau public, avec les kWh injectés et soutirés du jour. |
 | **Maison / consommation** | Électricité utilisée par l’installation. |
 | **W ou kW** | Puissance à cet instant. 1 kW correspond à 1 000 W. |
 | **kWh / JOUR** | Quantité d’énergie cumulée sur la journée. |
@@ -224,7 +227,7 @@ Certaines informations dépendent du modèle d’onduleur, des équipements pré
 
 ## Prévision solaire
 
-En **4.9.2**, ouvrir **Réglages > Énergie > Prévision solaire**. Sur les premières versions, utiliser **CONFIGURATION > PRÉVISION SOLAIRE**. Renseigner la latitude et la longitude communes, puis jusqu'à **huit expositions**, chacune avec sa puissance en kWc, son inclinaison et son orientation. Laisser les groupes inutilisés à **0 kWc**. Les prévisions sont additionnées. Activer et sauvegarder. Le téléphone peut aussi ouvrir **Prévision solaire** depuis la page Web de l’écran.
+Ouvrir **Réglages > Énergie > Prévision solaire**. Sur les premières versions, utiliser **CONFIGURATION > PRÉVISION SOLAIRE**. Renseigner la latitude et la longitude communes, puis jusqu'à **huit expositions**, chacune avec sa puissance en kWc, son inclinaison et son orientation. Laisser les groupes inutilisés à **0 kWc**. Les prévisions sont additionnées. Activer et sauvegarder. Le téléphone peut aussi ouvrir **Prévision solaire** depuis la page Web de l’écran.
 
 ![Deux courbes de prévision et choix Aujourd’hui, Demain ou Alternance pour le bandeau.](images/solaire/courbes-alternance.png)
 
@@ -236,11 +239,13 @@ En mode Alternance, le bandeau change toutes les **5 secondes par défaut**. Dan
 
 Le service Forecast.Solar ne demande **ni compte ni clé API**. L’écran doit avoir Internet et une date correcte ; un AP de logger isolé ne suffit pas. L’activation transmet au service la position et les caractéristiques saisies. Les ombres locales peuvent rendre l’estimation différente de la production réelle. Une courbe indisponible n’est pas une production nulle.
 
+Depuis la 4.10.4 et la 6.0.6, la production mesurée du jour s’affiche sur la même courbe que la prévision. Une carte microSD permet de la retrouver après un redémarrage.
+
 [Configurer les panneaux et lire les courbes pas à pas](GUIDE_PREVISION_SOLAIRE.md).
 
 ## Se repérer dans les menus
 
-En **4.9.2**, ouvrir **RÉGLAGES** puis choisir la rubrique :
+Ouvrir **RÉGLAGES** puis choisir la rubrique :
 
 | Menu | Utilisation |
 | --- | --- |
@@ -248,8 +253,8 @@ En **4.9.2**, ouvrir **RÉGLAGES** puis choisir la rubrique :
 | **ÉNERGIE** | Production par source, prévision solaire, historique et microSD. |
 | **PILOTAGE** | Borne de recharge, tarifs, Time of Use, anticipation batterie et relais. |
 | **RÉSEAU / HEURE** | Wi-Fi, réseau local, date, heure et fuseau. |
-| **ÉCRAN** | Thème et horaires, veille et réveil tactile ; pas de réglage de luminosité. |
-| **SYSTÈME** | Mise à jour, sauvegarde des réglages, diagnostic et réglages avancés. |
+| **ÉCRAN** | Thème et horaires, veille et réveil tactile, luminosité si elle est activée, vues de l’accueil en version 6. |
+| **SYSTÈME** | Mise à jour, sauvegarde des réglages, diagnostic, réglages avancés ; remise à zéro et mode démo à partir de la 6.1.10. |
 
 Sur les anciennes versions, ces fonctions peuvent être regroupées sous **CONFIGURATION** avec les libellés DEYE / SOLARMAN, VÉHICULE ÉLECTRIQUE ou AFFICHAGE.
 
@@ -261,12 +266,14 @@ Les menus de registres et de coefficients servent à adapter les mesures à un m
 
 Si vous n’utilisez pas la fonction de recharge de l’écran, choisir **Aucune**.
 
-En 4.9.2, ouvrir **Réglages > Pilotage > Borne de recharge**, choisir le système puis appliquer et laisser redémarrer. Sur les anciennes versions, utiliser **VÉHICULE ÉLECTRIQUE > ACTIVATION / TARIFS** :
+Ouvrir **Réglages > Pilotage > Borne de recharge**, choisir le système puis appliquer et laisser redémarrer. Sur les anciennes versions, utiliser **VÉHICULE ÉLECTRIQUE > ACTIVATION / TARIFS** :
 
 | Choix | Équipement concerné |
 | --- | --- |
 | **Aucune** | Utilisation du suivi Deye sans pilotage d’une borne par l’écran. |
-| **Deye LoRa** | Système compatible avec le profil explicitement pris en charge par le firmware, après validation de la liaison et déverrouillage des écritures. Ne pas changer de modèle au hasard pour activer cette fonction. |
+| **LoRa compatible Deye** (version 4) | Borne pilotée par l’onduleur, sur un profil pris en charge, après validation de la liaison et déverrouillage des écritures. Ne pas changer de modèle au hasard pour activer cette fonction. |
+| **Deye LoRa + Wi-Fi** (version 6) | L’onduleur pilote la borne en LoRa et l’écran lit ses mesures par son logger Wi-Fi. |
+| **Borne Deye Wi-Fi** (bêta) | Borne SUN-EVSE lue et commandée par son logger Wi-Fi, sans mode Solaire. Surveiller la borne lors des premiers essais. |
 | **Vetronic WB01** | Borne WB01 accompagnée de la passerelle ESP32 compatible avec ce projet. |
 | **V2C Trydan / Pro** | Pilotage local selon les fonctions exposées par la borne. [Notice V2C](GUIDE_V2C_TRYDAN_BETA.md). |
 | **Tesla Gen 3 Wi-Fi** | Suivi uniquement ; les commandes et tarifs restent dans l’application Tesla. [Notice Tesla](GUIDE_TESLA_GEN3_WIFI.md). |
@@ -283,11 +290,13 @@ Les horaires et tarifs doivent être vérifiés dans les réglages. Ils ne prenn
 
 **Menus récents : Réglages > Écran** pour le thème et la veille ; **Réseau / Heure > Date / Heure / Fuseau UTC** pour l’horloge. Les anciens chemins ci-dessous permettent de retrouver ces réglages sur les versions précédentes.
 
-En **4.9.2**, dans **Réglages > Écran > THÈME / HORAIRES**, choisir le thème clair ou sombre et l'alternance horaire souhaitée. Le rétroéclairage reste fixe lorsqu'il est allumé ; sa variation est retirée. Les versions antérieures peuvent encore proposer le menu THÈME / LUMINOSITÉ.
+Dans **Réglages > Écran > THÈME / HORAIRES**, choisir le thème clair ou sombre et l'alternance horaire souhaitée.
+
+**Luminosité :** ouvrir la page Web de l’écran, puis le lien **Luminosité avancée**. Essayer un niveau pendant 30 secondes et le confirmer s’il reste lisible. Une case ajoute le réglage dans **Réglages > Écran > Luminosité**. Sans ce réglage, l’écran reste à pleine luminosité.
 
 Dans **Réglages > Écran > VEILLE HORAIRE**, activer la veille et régler un créneau, puis activer le second uniquement si nécessaire. Les deux peuvent traverser minuit. Le LCD et le rétroéclairage s'éteignent ; le tactile reste actif et un toucher confirmé les réveille temporairement selon le délai configuré. Le premier toucher ne commande aucun bouton. Voir le [guide complet de veille](GUIDE_VEILLE_HORAIRE.md).
 
-![Veille 4.9.2 : deux créneaux configurés ; leurs horaires sont des exemples.](images/demarrage/veille-horaire.png)
+![Veille : deux créneaux configurés ; leurs horaires sont des exemples.](images/demarrage/veille-horaire.png)
 
 **Écran noir à heure fixe ?** Vérifier cette page. L’interrupteur en haut active la veille ; choisir les horaires et la durée du réveil au toucher, puis **ENREGISTRER**. La veille coupe l'affichage et le rétroéclairage, pas les lectures ni la page Web. Sans heure valide, l'écran reste allumé. Les horaires montrés sont des exemples.
 
@@ -308,44 +317,85 @@ Sans synchronisation Internet, choisir **RÉGLER L’HEURE MANUELLEMENT**, saisi
 
 La page Web propose les mêmes six rubriques et donne accès à la configuration, au tableau de bord et aux outils de diagnostic.
 
-Pour conserver une copie des réglages, utiliser l’**export de configuration JSON** avant une mise à jour ou un changement important. En **4.9.2**, il inclut aussi les quatre passerelles PV5-PV8, leurs clés et jetons, ainsi que la famille Sofar et les inversions de signe. **Garder ce fichier privé.** Il ne contient ni le mot de passe Wi-Fi ni les identifiants Web, ni les archives CSV de la carte SD. Les anciens exports restent acceptés et ne remplacent pas les nouveaux réglages lorsqu’ils sont absents du fichier. Importer un fichier correspondant au modèle d’onduleur choisi.
+Pour conserver une copie des réglages, utiliser l’**export de configuration JSON** avant une mise à jour ou un changement important. Depuis la 4.9.2, il inclut aussi les quatre passerelles PV5-PV8, leurs clés et jetons, ainsi que la famille Sofar et les inversions de signe. **Garder ce fichier privé.** Il ne contient ni le mot de passe Wi-Fi ni les identifiants Web, ni les archives CSV de la carte SD. Les anciens exports restent acceptés et ne remplacent pas les nouveaux réglages lorsqu’ils sont absents du fichier. Importer un fichier correspondant au modèle d’onduleur choisi.
 
 ## Mettre l’écran à jour
 
-Sur les menus récents, ouvrir **Réglages > Système > Mise à jour**. [Parcours illustré actuel](GUIDE_UTILISATEUR_V3.md#33-mettre-à-jour-le-logiciel-de-lécran).
+La version actuelle est la **6.1.10** (écran 16 Mo). La **4.10.4** est la dernière version des écrans 4 Mo : elle ne reçoit plus de nouvelles fonctions, seulement une correction si un problème l’exige. Le numéro affiché dans **Réglages > Système > Mise à jour** commence par **4** ou par **6**. Un écran en version 4 [passe en version 6 par USB](#passer-de-la-version-4-à-la-version-6). L’écran 10,1 pouces se met à jour par USB, avec l’assistance.
 
-Les fichiers **4.8.0** cités ci-dessous sont des exemples historiques. Pour connaître la version actuellement proposée, consulter la [page de téléchargement](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest). Une mise à jour du logiciel **de l’écran** ne met pas à jour l’onduleur ni le logger.
+[Nouveautés](NOUVEAUTES.md) · [Parcours illustré](GUIDE_UTILISATEUR_V3.md#33-mettre-à-jour-le-logiciel-de-lécran) · [Fichiers 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) · [Fichiers 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo/releases/latest)
+
+Une mise à jour du logiciel **de l’écran** ne met à jour ni l’onduleur ni le logger. **OTA** signifie ici une mise à jour par le réseau.
 
 ![Trois méthodes : menu GitHub, fichier OTA sur la page Web, puis récupération USB si nécessaire.](images/demarrage/choisir-mise-a-jour.svg)
 
-Utiliser la première méthode disponible. Un écran qui fonctionne ne demande pas une réinstallation USB. **OTA** signifie ici une mise à jour par le réseau.
+Utiliser la première méthode disponible. Un écran qui fonctionne ne demande pas une réinstallation USB.
 
 ### Depuis le menu tactile
 
-Sur un écran qui possède le menu **MISE À JOUR** :
-
-1. Vérifier que le Wi-Fi et l’heure sont corrects.
-2. Ouvrir **CONFIGURATION > MISE À JOUR**.
-3. Toucher **VÉRIFIER SUR GITHUB**.
+1. Exporter les réglages depuis la page Web de l’écran.
+2. Vérifier que le Wi-Fi et l’heure sont corrects, puis ouvrir **Réglages > Système > Mise à jour**. Sur une ancienne version : **CONFIGURATION > MISE À JOUR**.
+3. Toucher **VÉRIFIER SUR GITHUB** (écran 4 Mo) ou **VÉRIFIER LA MISE À JOUR** (écran 16 Mo).
 4. Si une nouvelle version est proposée, toucher **INSTALLER**, puis confirmer.
-5. Attendre la fin de l’installation et le redémarrage.
+5. Attendre le redémarrage. À partir de la 6.1.10, répondre à la question décrite ci-dessous.
 
-**L’écran va scintiller pendant l’installation. C’est normal. Ne coupez pas l’alimentation jusqu’au redémarrage.**
+**L’écran va scintiller pendant l’installation. C’est normal. Ne pas couper l’alimentation.**
 
-![Page MISE À JOUR : VÉRIFIER SUR GITHUB, INSTALLER et barre de progression.](images/demarrage/mise-a-jour.png)
+Une mise à jour compatible conserve les réglages. Un écran 16 Mo garde aussi son activation. Si une erreur apparaît, lire le message, corriger la connexion ou l’heure, puis réessayer.
 
-Sur cette ancienne capture de développement, **4.6.0** et **42 %** sont des exemples. Sur votre écran, lire la version réellement proposée ; le numéro indiqué dans la capture ne constitue pas une recommandation de version. Une fois l’installation lancée, laisser l’alimentation jusqu’au redémarrage.
+### Après l’installation : garder ou annuler la nouvelle version
 
-Une mise à jour compatible conserve les réglages. Si l’écran indique qu’il est à jour, aucune installation supplémentaire n’est nécessaire. Si une erreur apparaît, lire le message et réessayer après avoir corrigé la connexion ou l’heure.
+![Question affichée après une mise à jour : garder cette version ou revenir à l’ancienne.](images/menus/question-mise-a-jour-sombre.png)
 
-### Depuis un téléphone ou un ordinateur
+À partir de la version 6.1.10, l’écran redémarre et demande s’il fonctionne correctement. La question apparaît dès l’installation de cette version.
 
-1. Télécharger **DEYE_V3_4.8.0_OTA.bin** depuis la [release 4.8.0](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/tag/v4.8.0), ou le fichier **_OTA.bin** adapté de la dernière version stable.
+| Réponse | Résultat |
+| --- | --- |
+| **OK, GARDER CETTE VERSION** | La nouvelle version est gardée tout de suite. |
+| **REVENIR A L'ANCIENNE VERSION** | Après confirmation, l’écran redémarre sur la version précédente. Les réglages sont conservés. |
+| Aucune réponse | La version est gardée après 90 secondes de fonctionnement. |
+| L’écran plante avant | Il revient seul à la version précédente et l’indique sur la page **Mise à jour**. |
+
+**Ne pas couper le courant avant d’avoir répondu** : la coupure annule la mise à jour.
+
+### Depuis un téléphone ou un ordinateur (écran 4 Mo)
+
+Cette méthode installe la dernière version 4. Elle ne permet pas de passer en version 6.
+
+1. Télécharger le fichier **DEYE_V3_…_OTA.bin** de la [dernière version 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest).
 2. Relever l’IP **de l’écran** dans sa page Wi-Fi et ouvrir cette IP en **http://** depuis le même réseau.
 3. Dans le formulaire **Mise à jour OTA**, choisir le fichier .bin, puis lancer l’installation.
-4. Attendre le redémarrage sans couper l’alimentation ; vérifier la version et les mesures.
+4. Attendre le redémarrage, puis vérifier la version et les mesures.
 
-Ne pas envoyer le ZIP, les archives GitHub **Source code**, un bootloader, un fichier de partitions ou une image USB fusionnée dans le formulaire OTA. Le fichier doit correspondre à l’écran et à son partitionnement. La 4.8.0 est fournie avec **SHA256SUMS-4.8.0.txt** pour le contrôle de l’empreinte.
+Ne pas envoyer un ZIP, les archives GitHub **Source code**, un bootloader, un fichier de partitions ou une image USB fusionnée. L’empreinte de chaque fichier est dans le **SHA256SUMS** de la même version.
+
+Un écran **16 Mo** n’accepte pas de fichier par sa page Web : il télécharge lui-même un paquet signé. **Ne pas installer un fichier 4 Mo sur un écran 16 Mo, ni l’inverse.**
+
+### Passer de la version 4 à la version 6
+
+Ce passage est un nouveau partitionnement de la mémoire. Il augmente les capacités de l’écran et permet d’ajouter plus de fonctions. Il se fait une seule fois, par USB, avec l’assistant fourni par l’assistance. Les mises à jour suivantes se font par Wi-Fi. [Comparer les deux versions](NOUVEAUTES.md#ce-que-contient-chaque-série).
+
+**La version 6 démarre avec une configuration neuve.** Les réglages de la version 4 ne sont pas repris : ils peuvent provoquer des conflits et des erreurs.
+
+1. **Avant**, noter ou photographier les réglages : réseau Wi-Fi, modèle d’onduleur, type, adresse IP et numéro du logger, borne de recharge, tarifs, prévision solaire et relais.
+2. Vérifier qu’aucune recharge anticipée de la batterie n’est en cours.
+3. Demander l’assistant USB à l’assistance et suivre ses étapes. Garder le câble branché jusqu’à la fin.
+4. Si l’écran retrouve ses anciens réglages après l’installation, ouvrir **Réglages > Système > Remise à zéro** et maintenir le bouton rouge 3 secondes.
+5. Suivre l’assistant de mise en service affiché sur l’écran, puis comparer les premières mesures à celles de l’onduleur.
+
+**Ne pas importer dans la version 6 une sauvegarde JSON faite en version 4.** Les réglages de l’onduleur et l’historique de la carte microSD ne sont pas effacés.
+
+### Remettre les réglages à zéro
+
+![Page de remise à zéro : ce qui est effacé et ce qui est conservé.](images/menus/remise-a-zero-page-sombre.png)
+
+Cette fonction existe à partir de la version 6.1.10. À utiliser après le passage en version 6, ou pour un déménagement, un changement d’installation ou une configuration devenue inutilisable. **Pour un problème de Wi-Fi ou de logger, corriger seulement ce réglage.** Exporter les réglages avant.
+
+1. **Depuis l’écran** : **Réglages > Système > Remise à zéro**, puis maintenir le bouton rouge 3 secondes.
+2. **Depuis la page Web** : **Système > Sauvegarde**, puis taper **EFFACER**.
+3. **Sans accès aux menus** : couper et remettre le courant 3 fois de suite, avec moins de 10 secondes allumé à chaque fois. L’écran demande confirmation. Sans réponse, il démarre normalement après 60 secondes.
+
+La version installée, l’historique de la carte microSD et les réglages de l’onduleur sont conservés, ainsi que l’activation. L’installateur peut réserver cette fonction à son code.
 
 ### Si l’écran n’est plus joignable : récupération USB
 
@@ -370,6 +420,8 @@ L’option **nouvel écran / installation complète** peut remplacer des réglag
 | L’écran est noir à certaines heures | Vérifier la veille horaire et toucher l’écran pour le réveiller. |
 | La page web ne s’ouvre pas | Vérifier l’IP actuelle de l’écran et la connexion du téléphone au réseau de la maison. |
 | La mise à jour échoue | Vérifier l’accès Internet et l’heure, puis réessayer avec une alimentation stable. |
+| L’écran est revenu à l’ancienne version | Le courant a été coupé avant la réponse, ou la nouvelle version a planté. Lire la page **Mise à jour**, puis réessayer. |
+| L’écran redémarre en boucle | Contacter l’assistance pour une réinstallation USB. Ne pas multiplier les coupures de courant. |
 | La borne n’apparaît pas ou ne répond pas | Vérifier son choix dans **ACTIVATION / TARIFS** et, pour WB01, l’IP de sa passerelle. |
 
 Si le problème persiste, noter le modèle d’onduleur, le type de logger, la version du firmware, le message affiché et les réglages de connexion. Ces informations aideront la personne qui accompagne votre installation.
@@ -380,21 +432,22 @@ Envoyer, en une fois et de préférence en privé :
 
 - la référence complète de l’onduleur et une photo lisible de sa plaque ;
 - le modèle exact du logger, son firmware si disponible et une photo de son étiquette ;
-- la version de Deye Monitor et le type de logger choisi dans l’écran ;
+- la version de Moniteur Énergie et le type de logger choisi dans l’écran ;
 - le mode de connexion : réseau de la maison, Ethernet, répéteur/mesh ou AP du logger ;
 - le symptôme précis, le message affiché, depuis quand il apparaît et ce qui a changé ;
 - pour une mesure fausse, une photo de l’écran et du LCD DEYE prises au même moment ;
-- si demandé, les résultats de **Vérifier les lectures**, le diagnostic et l’export JSON.
+- le **rapport SAV** : page Web de l’écran, **Diagnostic**, **Télécharger le rapport SAV** (à partir de la version 6.1.10). Il ne contient ni mot de passe, ni nom de réseau, ni numéro de série ;
+- si demandé, les résultats de **Vérifier les lectures** et l’export JSON.
 
 Masquer les mots de passe Wi-Fi/logger, QR codes d’accès, identifiants privés et numéros d’appareil avant une publication publique. Ne pas joindre une adresse d’expédition ou une preuve de paiement à une question technique publique. Un test sur simulateur, une connexion ponctuelle et un retour de plusieurs heures ne valident pas toutes les fonctions d’un matériel.
 
 ## Liens utiles
 
-- [Dernière version et téléchargements](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest).
+- [Dernière version 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) et [dernière version 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo/releases/latest).
+- [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
 - Mise à jour depuis le menu de l’écran ou sa page Web OTA.
 - [Prévision solaire : configuration, courbes et alternance](GUIDE_PREVISION_SOLAIRE.md).
-- [Nouveautés 4.8.0](GUIDE_UNIFIE_4.8.0.md).
 - [Questions fréquentes](FAQ_ECRAN.md).
 - [Mémo de démarrage](RECAP_UTILISATEURS_V3.md).
 - [Notes historiques de la version 4.7.0](GUIDE_UNIFIE_4.7.0.md).
-- [Projet Deye Monitor sur GitHub](https://github.com/Chasticot/DEYE_LVGL_GUITION).
+- [Projet Moniteur Énergie sur GitHub](https://github.com/Chasticot/DEYE_LVGL_GUITION).

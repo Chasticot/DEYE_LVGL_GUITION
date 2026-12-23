@@ -1,8 +1,8 @@
-# Deye Monitor — questions fréquentes
+# Moniteur Énergie — questions fréquentes
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
-**Édition du 11 novembre 2026.** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Dernière version stable](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest).
+**Édition du 23 décembre 2026, version 6.1.10 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Nouveautés](NOUVEAUTES.md).
 
 Les réponses distinguent les fonctions disponibles, les retours de fonctionnement et les matériels qui restent à tester. Un essai réussi sur un modèle ne valide pas toutes ses révisions ni toutes les fonctions.
 
@@ -24,6 +24,9 @@ Les réponses distinguent les fonctions disponibles, les retours de fonctionneme
 | Pourquoi une valeur ou un total est faux ? | [Mesures et GEN](#mesures-et-production) |
 | Comment activer les courbes solaires et l’alternance ? | [Prévision solaire](#prevision-solaire) |
 | Comment mettre à jour ou récupérer un écran ? | [OTA et USB](#mise-a-jour) |
+| Mon écran est-il en version 4 ou 6 ? Comment passer en version 6 ? | [Version 4 et version 6](#serie) |
+| Que répondre après une mise à jour ? | [Garder ou annuler](#question-maj) |
+| Comment effacer tous les réglages ? | [Remise à zéro](#remise-a-zero) |
 | Qu’envoyer pour demander de l’aide ? | [Informations utiles](#demande-aide) |
 
 ## Les blocages les plus fréquents au démarrage
@@ -38,7 +41,7 @@ Les réponses distinguent les fonctions disponibles, les retours de fonctionneme
 
 ### L’écran peut-il se connecter en même temps au Wi-Fi isolé du logger et à celui de la box ?
 
-Le parcours pris en charge utilise un réseau Wi-Fi à la fois. Pour avoir les mesures et la prévision, relier le logger et l’écran au réseau de la maison lorsqu’ils le permettent. En connexion directe à un logger sans Internet, les mesures locales restent possibles ; le téléchargement GitHub et la prévision demandent un accès Internet.
+Non. L’écran peut mémoriser jusqu’à cinq réseaux, mais il en utilise un seul à la fois. Pour avoir les mesures et la prévision, relier le logger et l’écran au réseau de la maison lorsqu’ils le permettent. En connexion directe à un logger sans Internet, les mesures locales restent possibles ; le téléchargement GitHub et la prévision demandent un accès Internet.
 
 <a id="principe"></a>
 ## Principe
@@ -68,7 +71,7 @@ LSW3/LSW5 utilisent le choix **LSW — Solarman V5**. Pour un LSE compatible, ch
 
 ### Le DL1000B-WIFI USB est-il compatible ?
 
-**Oui : le fonctionnement avec notre écran a été confirmé par un retour utilisateur le 29 octobre 2026.** Pour le DL1000B-WIFI, demander un firmware du logger **1.7.2 minimum**, puis ouvrir **Advanced Settings**, choisir le lien adapté (**Link1 ou Link2**), cocher **Enable**, choisir **Modbus Tcp** et **Default**, puis **Confirm**. Après le redémarrage, configurer Deye Monitor sur **DL1000B**, l’IP locale du logger et le port **502**, avec le bon modèle d’onduleur et la bonne unité.
+**Oui : le fonctionnement avec notre écran a été confirmé par un retour utilisateur le 29 octobre 2026.** Pour le DL1000B-WIFI, demander un firmware du logger **1.7.2 minimum**, puis ouvrir **Advanced Settings**, choisir le lien adapté (**Link1 ou Link2**), cocher **Enable**, choisir **Modbus Tcp** et **Default**, puis **Confirm**. Après le redémarrage, configurer Moniteur Énergie sur **DL1000B**, l’IP locale du logger et le port **502**, avec le bon modèle d’onduleur et la bonne unité.
 
 Le [petit mode opératoire avec captures](GUIDE_DL1000B_MODBUS_TCP.md) explique chaque action et fournit une demande de mise à jour à **service@deye.com.cn** si le firmware est ancien ou l’option absente. Un fonctionnement sur **Link1** est rapporté par un utilisateur : s’il fonctionne déjà, le conserver. **Link2** est l’exemple de la capture, pas une obligation ; un autre retour utilise Link2 pour Modbus TCP en conservant le cloud sur Link1. Préserver les réglages du lien cloud utilisé. La mise à jour du logger est distincte de celle de l’écran. Ce retour ne valide pas automatiquement toutes les variantes DL1000B ni toutes les commandes.
 
@@ -76,9 +79,17 @@ Le [petit mode opératoire avec captures](GUIDE_DL1000B_MODBUS_TCP.md) explique 
 
 Ils ne sont pas automatiquement pris en charge. Le projet lit les données des **hybrides DEYE et loggers prévus**. Des micro-onduleurs branchés sur GEN du DEYE sont un autre cas : le DEYE peut en fournir les mesures. Des sources externes ou batteries autonomes ne deviennent pas lisibles simplement parce qu’elles figurent dans une application. Une intégration envisageable n’est pas une fonction déjà disponible ni un développement promis.
 
-### Une borne V2C apparaîtra-t-elle séparément ?
+### Quelles bornes de recharge l’écran prend-il en charge ?
 
-Aucune intégration V2C dédiée n’est validée ici. Sa consommation peut être incluse dans une mesure globale du DEYE selon le câblage, sans détail propre à la borne. Le fait qu’une borne échange avec le DEYE ne signifie pas que l’écran sait lire et piloter cette borne. Les fonctions Deye LoRa et WB01 du manuel concernent leurs propres matériels et conditions.
+| Borne | Ce que fait l’écran |
+| --- | --- |
+| VE-Tronic WB-01 avec sa passerelle ESP32 | Mesures et pilotage. |
+| V2C Trydan / Pro | Mesures et pilotage local. [Notice](GUIDE_V2C_TRYDAN_BETA.md) |
+| Deye SUN-EVSE en LoRa + Wi-Fi (version 6) | Pilotage par l’onduleur, mesures par le Wi-Fi de la borne. |
+| Deye SUN-EVSE en Wi-Fi seul | Mesures et pilotage, en bêta, sans mode Solaire. |
+| Tesla Gen 3 Wi-Fi | Suivi seulement. [Notice](GUIDE_TESLA_GEN3_WIFI.md) |
+
+Une autre borne peut apparaître dans la consommation globale mesurée par l’onduleur, selon le câblage, sans détail propre à la borne.
 
 ### Mon modèle exact manque dans la liste, puis-je prendre un modèle voisin ?
 
@@ -91,7 +102,7 @@ Vérifier d’abord la version de l’écran et le catalogue de la dernière mis
 
 1. L’alimenter avec la solution prévue pour son matériel.
 2. Dans **RÉSEAU / HEURE > WIFI / RÉSEAU**, scanner, choisir le Wi-Fi 2,4 GHz et sauvegarder son mot de passe.
-3. Dans **DEYE / SOLARMAN > MON ONDULEUR**, choisir la puissance puis la référence exacte ; appliquer et laisser redémarrer.
+3. Dans **INSTALLATION > MON ONDULEUR** (ancien menu **DEYE / SOLARMAN**), choisir la puissance puis la référence exacte ; appliquer et laisser redémarrer.
 4. Dans **CONNEXION / LOGGER**, sélectionner le type, entrer le vrai numéro du logger, rechercher son IP puis sauvegarder le bon résultat.
 5. Attendre les lectures et comparer les valeurs au LCD du DEYE. Vérifier la date et l’heure.
 
@@ -164,7 +175,7 @@ Non : c’est le même firmware. Changer la connexion Wi-Fi, s’assurer que le 
 
 ### Pourquoi « Terminer » reste grisé au premier démarrage ?
 
-Sur le nouveau parcours guidé en préparation, enregistrer le Wi-Fi et le logger ne suffit pas. Il faut une connexion Wi-Fi active, un vrai numéro de logger et des lectures DEYE récentes. Choisir le modèle exact, comparer PV, batterie, maison et réseau au LCD du DEYE puis cocher la confirmation. **VOIR MESURES** sert à comparer ; revenir par **Installation > Démarrage rapide**. Un simple résultat de recherche ou un envoi de réglages n’est pas une validation. **PLUS TARD** reporte le parcours, sans effacer les réglages.
+Dans le démarrage rapide, enregistrer le Wi-Fi et le logger ne suffit pas. Il faut une connexion Wi-Fi active, un vrai numéro de logger et des lectures DEYE récentes. Choisir le modèle exact, comparer PV, batterie, maison et réseau au LCD du DEYE puis cocher la confirmation. **VOIR MESURES** sert à comparer ; revenir par **Installation > Démarrage rapide**. Un simple résultat de recherche ou un envoi de réglages n’est pas une validation. **PLUS TARD** reporte le parcours, sans effacer les réglages.
 
 
 ### Le Wi-Fi de l’écran est connecté, pourquoi n’y a-t-il aucune mesure ?
@@ -235,9 +246,22 @@ Le choix du mode dans l’écran adapte l’affichage à l’usage du port. Il n
 <a id="mise-a-jour"></a>
 ## Mises à jour et récupération
 
+<a id="serie"></a>
+### Mon écran est-il en version 4 ou en version 6 ?
+
+Ouvrir **Réglages > Système > Mise à jour** et lire la version : **4.x** pour un écran 4 Mo, **6.x** pour un écran 16 Mo. Les fichiers ne sont pas interchangeables. [Comparer les versions](NOUVEAUTES.md#ce-que-contient-chaque-série).
+
+### La version 4 reçoit-elle encore des nouveautés ?
+
+Non. La **4.10.4** est la dernière version ; seule une correction peut encore être publiée si un problème l’exige. Les nouvelles fonctions arrivent en version 6.
+
+### Comment passer de la version 4 à la version 6 ? Mes réglages sont-ils repris ?
+
+Le passage est un nouveau partitionnement de la mémoire. Il augmente les capacités de l’écran et permet d’ajouter plus de fonctions. Il se fait une seule fois, par USB, avec l’assistance. Les réglages sont à refaire : la version 6 démarre avec une configuration neuve pour éviter les conflits. Noter ses réglages avant et ne pas importer l’ancienne sauvegarde. [Étapes](MISE_A_JOUR_ECRAN_GITHUB.md#passer-de-la-version-4-à-la-version-6).
+
 ### Où est le fichier à installer ? Faut-il payer ou avoir un compte GitHub ?
 
-La dernière release publique propose le fichier **_OTA.bin** de l’écran et son empreinte. Aucun compte GitHub n’est nécessaire pour utiliser le menu de mise à jour. Les archives **Source code** ne sont pas le firmware à installer. Ne pas confondre ce fichier avec celui d’une passerelle WB01 ou d’un logger.
+Le plus simple est d’utiliser **Réglages > Système > Mise à jour** : l’écran télécharge le bon fichier. Pour un écran 4 Mo, la [dernière version publiée](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) propose aussi le fichier **_OTA.bin** et son empreinte. Aucun compte GitHub n’est nécessaire pour utiliser le menu de mise à jour. Les archives **Source code** ne sont pas le firmware à installer. Ne pas confondre ce fichier avec celui d’une passerelle WB01 ou d’un logger.
 
 ### Quelle est la différence entre OTA et USB ?
 
@@ -247,20 +271,44 @@ La dernière release publique propose le fichier **_OTA.bin** de l’écran et s
 
 Relever **l’IP de l’écran**, la saisir en **http://** dans la barre d’adresse du navigateur, depuis le même réseau. Ce n’est ni l’IP du logger ni le site DeyeCloud. En direct AP, rejoindre le réseau du logger avec le téléphone. Une page locale peut rester accessible sans Internet.
 
-### La mise à jour efface-t-elle tout ? L’écran scintille, est-ce normal ?
+### La mise à jour efface-t-elle les réglages ? L’écran scintille, est-ce normal ?
 
-Une OTA compatible conserve les réglages, mais exporter le JSON avant et vérifier après redémarrage. L’historique en mémoire vive repart à zéro. Le scintillement pendant l’installation est attendu : garder l’alimentation jusqu’au redémarrage. Une installation USB complète ou un effacement peut, lui, remplacer des réglages. L’option « nouvel écran » n’est pas un dépannage systématique.
+Non, une mise à jour compatible conserve les réglages. Exporter quand même le JSON avant. Depuis les versions 4.10.4 et 6.0.9, le cumul du jour est aussi conservé. Le scintillement pendant l’installation est normal : garder l’alimentation jusqu’au redémarrage. Une installation USB complète peut, elle, remplacer les réglages.
+
+<a id="question-maj"></a>
+### L’écran demande s’il fonctionne correctement. Que répondre ?
+
+Cette question existe à partir de la version 6.1.10.
+
+![Question posée après une mise à jour.](images/menus/question-mise-a-jour-sombre.png)
+
+Regarder si les mesures arrivent et si le tactile répond, puis toucher **OK, GARDER CETTE VERSION**. En cas de problème, **REVENIR A L'ANCIENNE VERSION** remet la version précédente sans perdre les réglages. Sans réponse, la version est gardée après 90 secondes. Ne pas couper le courant avant : la mise à jour serait annulée.
+
+### L’écran est revenu tout seul à l’ancienne version. Pourquoi ?
+
+La nouvelle version a planté avant d’être confirmée, ou le courant a été coupé trop tôt. La page **Mise à jour** l’indique. Réessayer une fois avec une alimentation stable. Si cela recommence, envoyer le rapport SAV à l’assistance.
+
+### L’écran redémarre en boucle depuis la 4.10.5. Que faire ?
+
+La 4.10.5 a été retirée pour cette raison. Un écran bloqué ne peut plus recevoir de mise à jour par Wi-Fi : demander à l’assistance le pack de dépannage USB.
+
+<a id="remise-a-zero"></a>
+### Comment effacer tous les réglages ?
+
+À partir de la version 6.1.10, ouvrir **Réglages > Système > Remise à zéro** et maintenir le bouton rouge 3 secondes. Sans accès aux menus, couper et remettre le courant 3 fois de suite, avec moins de 10 secondes allumé à chaque fois : l’écran demande confirmation. La version installée, la carte microSD et les réglages de l’onduleur sont conservés. [Détails](MISE_A_JOUR_ECRAN_GITHUB.md#remettre-les-réglages-à-zéro).
+
+Pour un problème de Wi-Fi ou de logger, corriger seulement ce réglage : une remise à zéro oblige à tout reconfigurer.
 
 ### Pourquoi le QR code ne lance-t-il pas la mise à jour ?
 
-Le QR **DOC / GITHUB** ouvre la documentation sur le téléphone. Il ne déclenche pas une installation. Utiliser **VÉRIFIER SUR GITHUB > INSTALLER** ou le formulaire OTA.
+Le QR **DOC / GITHUB** ouvre la documentation sur le téléphone. Il ne déclenche pas une installation. Utiliser la vérification puis **INSTALLER** sur l’écran, ou le formulaire OTA d’un écran 4 Mo.
 
 <a id="prevision-solaire"></a>
 ## Prévision solaire
 
 ### Comment activer les courbes d’aujourd’hui et de demain ?
 
-Installer la **4.8.0**, puis ouvrir **Configuration > Prévision solaire**. Renseigner la position, la puissance des panneaux en kWc, leur inclinaison et leur orientation ; activer et sauvegarder. Toucher ensuite **PV auj. / PV dem.** dans le bandeau pour voir les deux courbes. [Guide illustré](GUIDE_PREVISION_SOLAIRE.md).
+Ouvrir **Réglages > Énergie > Prévision solaire**. Renseigner la position, la puissance des panneaux en kWc, leur inclinaison et leur orientation ; activer et sauvegarder. Toucher ensuite **PV auj. / PV dem.** dans le bandeau pour voir les deux courbes. [Guide illustré](GUIDE_PREVISION_SOLAIRE.md).
 
 ### Faut-il un compte, une clé API ou Internet ?
 
@@ -272,21 +320,25 @@ Sous les deux courbes, toucher **Alternance**. Pour une valeur fixe, choisir **A
 
 ### Les kWh indiquent-ils ce qu’il reste à produire ?
 
-Non : ils représentent la prévision de **la journée entière**. La courbe indique la puissance prévue en kW à chaque heure. Les ombres, l’orientation, l’inclinaison et la météo réelle peuvent expliquer un écart avec la production mesurée. Cette première intégration représente un groupe de panneaux de même orientation.
+Non : ils représentent la prévision de **la journée entière**. La courbe indique la puissance prévue en kW à chaque heure. Les ombres, l’orientation, l’inclinaison et la météo réelle peuvent expliquer un écart avec la production mesurée. Pour un toit à plusieurs orientations, répartir les panneaux entre les huit expositions disponibles.
 
 ### Pourquoi la courbe est-elle indisponible alors que les mesures fonctionnent ?
 
 Vérifier d’abord Internet, la date, l’activation et les paramètres solaires. Un écran connecté à un AP de logger isolé peut lire le DEYE sans joindre Forecast.Solar. Le service est consulté une fois par heure ; les données trop anciennes sont retirées. `--` ou **Courbe indisponible** ne signifie pas une production prévue nulle.
 
-### Un autre format d’écran ou une météo détaillée est-il inclus ?
+### Existe-t-il un écran plus grand ?
 
-La 4.8.0 ajoute la prévision solaire sur l’écran prévu par le projet. Elle n’annonce pas une page de météo générale ni la compatibilité avec un autre format d’écran. Une suggestion n’est pas une fonction livrée.
+Oui, le même logiciel existe pour un écran Guition de **10,1 pouces** (1280 × 800), avec un affichage redessiné. Il n’a pas de relais et se met à jour par USB, avec l’assistance. Les autres formats ne sont pas pris en charge. L’écran affiche une prévision de production solaire, pas une météo générale.
 
 ## Affichage et heure
 
 ### L’écran devient noir ou se rallume tout seul : panne ou veille ?
 
 Vérifier la veille horaire, la durée de réveil, l’heure et le fuseau. Le premier toucher réveille sans appuyer sur le bouton situé dessous. La veille coupe le rétroéclairage, pas les lectures ni le Web. Un ancien problème de réveils/appuis fantômes a reçu un correctif : relever la version et mettre à jour avec la bonne procédure avant de conclure à une panne matérielle.
+
+### Comment baisser la luminosité ?
+
+Ouvrir la page Web de l’écran, puis le lien **Luminosité avancée**. Essayer un niveau pendant 30 secondes et le confirmer s’il reste lisible. Sans ce réglage, l’écran reste à pleine luminosité.
 
 ### Peut-il fonctionner sans mise à l’heure Internet ?
 
@@ -295,7 +347,7 @@ Les mesures locales restent possibles. Utiliser le réglage manuel de date/heure
 <a id="demande-aide"></a>
 ## Demander de l’aide
 
-Envoyer en une fois : modèle complet DEYE, modèle/firmware logger, version Deye Monitor, mode réseau (box/AP/Ethernet/mesh), message exact, changement récent et photos comparées écran/LCD. Si demandé, ajouter diagnostic et export JSON. Ne pas publier mots de passe, QR codes d’accès, numéros d’appareil ou coordonnées privées. [Liste détaillée](MISE_A_JOUR_ECRAN_GITHUB.md#demander-de-laide-sans-multiplier-les-échanges).
+Envoyer en une fois : modèle complet DEYE, modèle/firmware logger, version Moniteur Énergie, mode réseau (box/AP/Ethernet/mesh), message exact, changement récent et photos comparées écran/LCD. À partir de la version 6.1.10, joindre le **rapport SAV** de la page **Diagnostic** : il ne contient ni mot de passe, ni nom de réseau, ni numéro de série. N’envoyer l’export JSON que si l’assistance le demande. Ne pas publier mots de passe, QR codes d’accès, numéros d’appareil ou coordonnées privées. [Liste détaillée](MISE_A_JOUR_ECRAN_GITHUB.md#demander-de-laide-sans-multiplier-les-échanges).
 
 Les cas de compatibilité inconnue, de données incohérentes persistantes et de raccordement secteur doivent être examinés pour le matériel concerné. Une lecture trouvée dans un menu ne suffit pas à valider toute l’installation.
 
@@ -303,4 +355,4 @@ Les cas de compatibilité inconnue, de données incohérentes persistantes et de
 
 **Tempo** affiche les couleurs et tarifs ; les règles se trouvent dans **Pilotage**. Pour une recharge de nuit, vérifier le matériel piloté, les conditions horaires, la cible et la fin de règle avant activation. La prévision solaire attend une **inclinaison en degrés**, pas une pente en pourcentage : **33 % ≈ 18,3°**, tandis que **33° ≈ 65 %**.
 
-Pour un autre format d’écran, un accès distant, deux onduleurs ou une passerelle supplémentaire, demander une validation pour les références exactes. La présence d’une marque dans un menu ne confirme pas les lectures de toutes ses variantes.
+Pour un accès distant, deux onduleurs ou une passerelle supplémentaire, demander une validation pour les références exactes. La présence d’une marque dans un menu ne confirme pas les lectures de toutes ses variantes.

@@ -1,6 +1,6 @@
-# Veille de l'écran — un ou deux créneaux — 4.9.2
+# Veille de l'écran — un ou deux créneaux
 
-Pendant les créneaux choisis, l'affichage LCD est désactivé et le rétroéclairage est éteint. **Le tactile reste actif pour réveiller l'écran.** Le rétroéclairage fonctionne uniquement allumé/éteint, à son niveau fixe ; aucun réglage de luminosité ni variation automatique n'est utilisé.
+Pendant les créneaux choisis, l'affichage LCD est désactivé et le rétroéclairage est éteint. **Le tactile reste actif pour réveiller l'écran.** La luminosité pendant l’éveil est un réglage séparé : page Web de l’écran, lien **Luminosité avancée** (depuis les versions 4.10.2 et 6.0.9). Elle ne varie pas selon l’heure.
 
 Les lectures de l'onduleur, les bornes, les automatismes et l'accès Web continuent pendant cette veille. Elle concerne l'affichage, sans mettre le processeur en sommeil profond.
 
@@ -17,11 +17,11 @@ Les heures suivent l'heure locale de l'écran. Chaque créneau peut traverser mi
 
 Le même paramétrage existe dans la page Web, rubrique **Écran → Veille et réveil tactile**. Les réglages sont sauvegardés après redémarrage/OTA et inclus dans l'export/import de configuration. Un ancien réglage ou export à un seul créneau conserve ses horaires ; le deuxième reste désactivé.
 
-![Premier créneau et activation facultative du second, dans la 4.9.2.](images/menus/veille-clair.png)
+![Premier créneau et activation facultative du second.](images/menus/veille-clair.png)
 
 ![Après défilement : deuxième créneau actif et durée de réveil. Les horaires sont des exemples.](images/menus/veille-deux-creneaux-clair.png)
 
-Captures rendues depuis l’interface 4.9.2 avec des données simulées ; ne pas recopier les horaires sans les adapter.
+Captures rendues par le logiciel de l’écran avec des données simulées ; ne pas recopier les horaires sans les adapter.
 
 ## Réveiller l'écran
 
@@ -33,11 +33,8 @@ Comme auparavant, une entrée dans un créneau, notamment après la première mi
 
 **Sans heure valide, l'écran reste allumé.** Vérifier **Réseau / heure → Heure / NTP** ou régler l'heure manuellement si nécessaire.
 
-## Vérifications sur les écrans testeurs
+## En cas de doute
 
-Le logiciel a été compilé et testé avec des périphériques simulés. La coupure et le réveil doivent encore être vérifiés sur les différentes révisions matérielles :
-
-- Observer une extinction réelle du rétroéclairage dans l'obscurité, après le délai de réveil.
-- Vérifier un réveil tactile net, sans écran blanc persistant, sans variation de luminosité et sans action sur un bouton au premier toucher.
-- Tester un créneau qui traverse minuit, puis deux créneaux distincts et leur sortie.
-- Vérifier le retour en veille après le délai, la conservation des paramètres après redémarrage et l'accès Web pendant l'extinction.
+- **Écran noir en journée** : toucher l'écran, puis vérifier les deux créneaux, l'heure et le fuseau.
+- **L'écran ne s'éteint jamais** : vérifier que l'heure est réglée et que la veille est activée.
+- **L'écran se rallume seul** : relever la version et l'heure du réveil, puis les transmettre à l'assistance.

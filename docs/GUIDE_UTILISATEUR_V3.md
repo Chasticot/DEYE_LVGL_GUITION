@@ -1,24 +1,22 @@
-# Deye Monitor - Guide utilisateur illustré
+# Moniteur Énergie - Guide utilisateur illustré
 
-**Mise à jour documentaire du 16 novembre 2026 - version 4.9.2 publiée :** sauvegarde étendue aux passerelles PV5-PV8, à leurs clés et jetons et au choix Sofar. Conserver ce JSON comme un fichier privé. Les anciens exports restent acceptés. [Détails 4.9.2](NOTES_4.9.2.md).
+**Édition du 23 décembre 2026 - version 6.1.10 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
+
+La 4.10.4 est la dernière version des écrans 4 Mo. Les nouvelles fonctions demandent le [passage en version 6](MISE_A_JOUR_ECRAN_GITHUB.md#passer-de-la-version-4-à-la-version-6), par USB, avec une configuration neuve.
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
 **Première utilisation ou blocage ?** [Commencer par le parcours débutant illustré](DEMARRAGE_SIMPLE.md) · [PDF pas à pas](pdf/DEMARRAGE_SIMPLE.pdf).
 
-**Édition du 16 novembre 2026 - version 4.9.2.** Les captures ont été refaites avec l’interface 4.9.2.
-
-**Fonctions conservées en 4.9.2 :** [V2C Trydan / Pro](GUIDE_V2C_TRYDAN_BETA.md), [Tesla Gen 3 Wi-Fi](GUIDE_TESLA_GEN3_WIFI.md) et [veille LCD/rétroéclairage sur un ou deux créneaux](GUIDE_VEILLE_HORAIRE.md). Les notices liées et les parcours illustrés ci-dessous décrivent leur utilisation actuelle.
+**Notices par sujet :** [V2C Trydan / Pro](GUIDE_V2C_TRYDAN_BETA.md), [Tesla Gen 3 Wi-Fi](GUIDE_TESLA_GEN3_WIFI.md) et [veille sur un ou deux créneaux](GUIDE_VEILLE_HORAIRE.md).
 
 Mettre en route l’écran, comprendre les mesures et retrouver chaque réglage avec des captures commentées. Les noms V3 des fichiers sont conservés pour les liens existants.
 
 [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Questions fréquentes](FAQ_ECRAN.md).
 
-**Les illustrations sont des captures de l’interface LVGL avec des données simulées, pas des photos prises sur une installation réelle.** Les adresses, numéros, dates, consignes et versions affichés sont des exemples. Utiliser les informations de votre propre installation. Toutes les captures de ce guide sont rendues à partir du code actif 4.9.2, en 480 × 480 pixels.
+**Les illustrations sont des captures de l’interface LVGL avec des données simulées, pas des photos prises sur une installation réelle.** Les adresses, numéros, dates, consignes et versions affichés sont des exemples. Utiliser les informations de votre propre installation. Les captures claires viennent de la 4.9.2 ; les captures sombres des chapitres 18, 27, 32 et 41 à 43 viennent du logiciel de décembre 2026. La présentation peut donc varier légèrement.
 
-Les menus visibles dépendent de la version installée, du modèle et de la borne choisis. Les fonctions de la 4.9.2 ont été contrôlées en logiciel ; le formatage physique de la carte et un cycle réel de recharge anticipée restent à vérifier. Une consigne relue ne prouve pas un courant réel de charge.
-
-Les fonctions nouvelles restent à confirmer sur les différentes révisions matérielles.
+Les menus visibles dépendent de la version installée, du modèle et de la borne choisis. Surveiller le premier cycle de recharge anticipée : une consigne relue ne prouve pas un courant réel de charge.
 
 ## Démarrer sans se perdre
 
@@ -28,7 +26,7 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 2. Pour une première connexion : Wi-Fi, choix de l’onduleur, connexion au logger, contrôle des mesures.
 3. Ajouter ensuite les sources, la prévision ou la borne réellement présentes. Activer les automatismes après vérification.
 
-**Deux IP à distinguer :** l’IP du logger relie l’écran à l’onduleur ; l’IP de l’écran ouvre Deye Monitor sur un téléphone. Le téléphone et l’écran doivent pouvoir communiquer sur le même réseau local.
+**Deux IP à distinguer :** l’IP du logger relie l’écran à l’onduleur ; l’IP de l’écran ouvre Moniteur Énergie sur un téléphone. Le téléphone et l’écran doivent pouvoir communiquer sur le même réseau local.
 
 **Sans box :** une connexion directe au point d’accès d’un logger compatible reste possible. Rejoindre ce réseau avec l’écran puis le téléphone et conserver la connexion même si elle indique « sans Internet ». L’IP AP souvent rencontrée sur LSW, 10.10.100.254, n’est pas l’IP à recopier dans une installation reliée à la box. Les mesures locales peuvent fonctionner sans cloud ; l’heure manuelle est alors utile. Voir le [parcours réseau détaillé](MISE_A_JOUR_ECRAN_GITHUB.md#connexion-directe-au-logger-sans-box).
 
@@ -77,6 +75,9 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 - [38. Suivre une Tesla Gen 3 Wi-Fi](#38-suivre-une-tesla-gen-3-wi-fi)
 - [39. Retrouver une Tesla et lire un état hors ligne](#39-retrouver-une-tesla-et-lire-un-état-hors-ligne)
 - [40. Terminer le démarrage guidé](#40-terminer-le-démarrage-guidé)
+- [41. Répondre à la question après une mise à jour](#41-répondre-à-la-question-après-une-mise-à-jour)
+- [42. Remettre les réglages à zéro](#42-remettre-les-réglages-à-zéro)
+- [43. Utiliser le mode démo](#43-utiliser-le-mode-démo)
 
 <!-- pagebreak -->
 
@@ -89,9 +90,9 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 
 1. **Installation** : onduleur, logger et sources supplémentaires. **Énergie** : production, prévision et historique.
 2. **Pilotage** : borne, tarifs, batterie et relais. **Réseau / Heure** : Wi-Fi, date et accès Web.
-3. **Réglages > Écran** : thème, horaires et veille. En 4.9.2, le rétroéclairage reste fixe, sans variation. **Système** : mise à jour, sauvegarde, diagnostic et réglages avancés.
+3. **Écran** : thème, horaires, veille et luminosité si elle est activée. **Système** : mise à jour, sauvegarde, diagnostic, réglages avancés et remise à zéro.
 
-**À vérifier :** Sur les anciennes versions, ces accès peuvent encore porter les noms DEYE / SOLARMAN et AFFICHAGE. Les chemins de ce guide suivent la 4.9.2.
+**À vérifier :** Sur les anciennes versions, ces accès peuvent encore porter les noms DEYE / SOLARMAN et AFFICHAGE. Les chemins de ce guide suivent les versions actuelles.
 
 <!-- pagebreak -->
 
@@ -151,7 +152,7 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 2. Les ports proposés sont **8899 pour LSW**, **8899 pour LSE** et **502 pour DL1000B**. Conserver un autre port si votre installation l’exige.
 3. Toucher **RECHERCHER**, vérifier le résultat, puis **SAUVEGARDER**. Attendre le redémarrage et comparer les mesures au LCD.
 
-**À vérifier :** L’IP du logger sert aux lectures. L’IP de l’écran sert à ouvrir Deye Monitor sur le téléphone. Les numéros et adresses des captures sont fictifs ; ne pas les recopier.
+**À vérifier :** L’IP du logger sert aux lectures. L’IP de l’écran sert à ouvrir Moniteur Énergie sur le téléphone. Les numéros et adresses des captures sont fictifs ; ne pas les recopier.
 
 <!-- pagebreak -->
 
@@ -303,7 +304,7 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 2. **FORMATER LA CARTE** efface tous ses fichiers, y compris ceux d’autres appareils. **ANNULER** quitte la confirmation sans lancer l’opération.
 3. Si l’opération est confirmée, laisser la carte et l’alimentation en place jusqu’au résultat. **EFFACER LES ARCHIVES** est une autre action : elle vise seulement les CSV datés de deye-history.
 
-**À vérifier :** Aucun formatage n’est automatique. Les captures montrent une confirmation simulée ; l’essai physique du formatage reste à valider pour cette préparation.
+**À vérifier :** Aucun formatage n’est automatique. Les captures montrent une confirmation simulée.
 
 <!-- pagebreak -->
 
@@ -341,14 +342,16 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 
 **Chemin :** Réglages > Pilotage > Borne de recharge.
 
-![Choix actuel : Aucune, Deye LoRa, Vetronic WB01, V2C Trydan / Pro ou Tesla Gen 3 Wi-Fi.](images/menus/bornes-liste.png)
+![Bornes proposées en version 4.](images/menus/bornes-choix-4.10.png)
 ![Options tarifaires de la recharge de la voiture.](images/menus/options-ve.png)
 
 1. Sélectionner la borne réellement installée. **Aucune** conserve le suivi sans pilotage de recharge par l’écran.
 2. Choisir les restrictions tarifaires souhaitées : réseau en HC seulement et interdiction des HP rouges Tempo, selon les options disponibles.
 3. **ENREGISTRER**, laisser redémarrer puis ouvrir la page de la borne. Le choix de Deye LoRa dépend du profil compatible ; WB01 nécessite sa passerelle.
 
-En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Tesla Gen 3 Wi-Fi** pour le suivi uniquement. L'écran cherche automatiquement l'IP de la borne sélectionnée et l'enregistre après vérification de l'identité et des mesures, si la réponse est unique. En cas d'ambiguïté, choisir dans la liste puis laisser l'écran vérifier. Les commandes de charge Tesla restent dans l'application Tesla ; les tarifs de l'écran ne la commandent pas. Voir les [notices V2C](GUIDE_V2C_TRYDAN_BETA.md) et [Tesla](GUIDE_TESLA_GEN3_WIFI.md).
+**Borne Deye Wi-Fi** (bêta) lit et commande une SUN-EVSE par son logger Wi-Fi : renseigner l’IP et le numéro du logger **de la borne**. En version 6, **Deye LoRa + Wi-Fi** laisse l’onduleur piloter la borne et lit ses mesures en Wi-Fi.
+
+Choisir **V2C Trydan / Pro** pour son pilotage local ou **Tesla Gen 3 Wi-Fi** pour le suivi uniquement. L'écran cherche automatiquement l'IP de la borne sélectionnée et l'enregistre après vérification de l'identité et des mesures, si la réponse est unique. En cas d'ambiguïté, choisir dans la liste puis laisser l'écran vérifier. Les commandes de charge Tesla restent dans l'application Tesla ; les tarifs de l'écran ne la commandent pas. Voir les [notices V2C](GUIDE_V2C_TRYDAN_BETA.md) et [Tesla](GUIDE_TESLA_GEN3_WIFI.md).
 
 **À vérifier :** Changer de borne ou désactiver son utilisation dans l’écran n’arrête pas une charge en cours. Utiliser d’abord la commande d’arrêt si la charge doit être stoppée.
 
@@ -359,10 +362,11 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 **Chemin :** Réglages > Pilotage > Borne de recharge > Recharge Deye LoRa.
 
 ![Commandes de recharge Deye LoRa sur un profil compatible.](images/menus/recharge-ve.png)
+![Page de recharge d’une borne Deye en LoRa + Wi-Fi (version 6).](images/menus/borne-deye-sombre.png)
 
 1. Vérifier que le modèle, les registres VE et la liaison correspondent au matériel pris en charge.
 2. Lire le mode et la puissance affichés. Préparer la consigne avec les commandes proposées, puis utiliser l’action de validation de la page.
-3. Après une demande, contrôler l’état relu et la borne elle-même. Une consigne affichée n’est pas une preuve que le véhicule charge.
+3. Après une demande, contrôler l’état relu et la borne elle-même. Une consigne affichée n’est pas une preuve que le véhicule charge. En version 4, le bouton d’arrêt LoRa a été retiré, car il n’arrêtait pas la borne.
 
 **À vérifier :** Le profil historique Deye LoRa concerne le SUN-12K-SG02LP1-EU-AM2 ; ne pas sélectionner ce modèle sur un autre onduleur pour faire apparaître la fonction.
 
@@ -379,7 +383,7 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 2. Vérifier la liaison, les mesures et les protections SOC. Choisir le mode voulu : arrêt, manuel, solaire ou rendre la main à la borne.
 3. Après une commande, vérifier l’état retourné. **Rendre la main** laisse la borne suivre son propre fonctionnement.
 
-**À vérifier :** La configuration Wi-Fi de la passerelle reste distincte de celle de Deye Monitor. Les intensités visibles sont des valeurs de démonstration.
+**À vérifier :** La configuration Wi-Fi de la passerelle reste distincte de celle de Moniteur Énergie. Les intensités visibles sont des valeurs de démonstration.
 
 <!-- pagebreak -->
 
@@ -477,11 +481,12 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 **Chemin :** Réglages > Pilotage > Relais.
 
 ![Début de la règle : état, registre, signe et coefficient.](images/menus/relais.png)
-![Bas du formulaire : comparateur, seuil et délai de commutation.](images/menus/relais-bottom.png)
+![Seconde condition, reliée à la première par ET ou OU.](images/menus/relais-condition-2-sombre.png)
 
 1. Identifier la mesure à utiliser. Renseigner son registre, son caractère signé et son coefficient seulement s’ils sont connus.
 2. Choisir le comparateur **<**, **=** ou **>**, le seuil et le délai. Lire la phrase récapitulative « ON si… ».
-3. Activer la règle si le résultat convient, **ENREGISTRER**, puis vérifier la mesure relue et l’état réel de la sortie.
+3. Ajouter si besoin une seconde condition avec **ET** ou **OU**. En version 4, **Source et comparaison** accepte aussi **Total PV**, avec un seuil en watts.
+4. Activer la règle si le résultat convient, **ENREGISTRER**, puis vérifier la mesure relue et l’état réel de la sortie.
 
 **À vérifier :** Le relais intégré est une sortie de l’écran ; il ne s’agit pas du port GEN du Deye. Une mesure indisponible entraîne l’état OFF prévu par la règle.
 
@@ -495,8 +500,9 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 ![Formulaire Wi-Fi : réseau, mot de passe et IP de l’écran.](images/menus/wifi-settings-light.png)
 
 1. Dans **WIFI / RÉSEAU**, toucher **SCAN**, choisir le Wi-Fi 2,4 GHz et saisir son mot de passe. **SAUVEGARDER**, puis attendre le redémarrage.
-2. Revenir relever **IP Serveur Web / Écran**. Sur le téléphone connecté au même réseau, ouvrir http:// suivi de cette IP, ou l’accès Web proposé dans le menu.
-3. Utiliser les identifiants habituels de l’écran si une protection est active. Le mot de passe vide d’un réseau déjà enregistré peut conserver celui mémorisé.
+2. Pour mémoriser d’autres réseaux, jusqu’à cinq, toucher **+ AJOUTER**. Si le Wi-Fi est perdu, l’écran les essaie dans l’ordre de la liste. **VOIR** affiche un mot de passe mémorisé.
+3. Revenir relever **IP Serveur Web / Écran**. Sur le téléphone connecté au même réseau, ouvrir http:// suivi de cette IP, ou l’accès Web proposé dans le menu.
+4. Utiliser les identifiants habituels de l’écran si une protection est active. Le mot de passe vide d’un réseau déjà enregistré peut conserver celui mémorisé.
 
 **À vérifier :** Si le téléphone annonce « sans Internet » sur un réseau local, conserver la connexion pour ouvrir la page de l’écran. Sans box, suivre le parcours réseau du guide de démarrage. Le champ sous le nom du réseau sert au mot de passe Wi-Fi ; le laisser vide conserve le mot de passe du même réseau. Ne cocher la remise à zéro des accès Web que si elle est nécessaire.
 
@@ -524,11 +530,11 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 ![Choix du thème et de sa plage horaire, sans variation de luminosité.](images/menus/theme-schedule-light.png)
 ![Veille horaire : premier créneau et activation facultative du second.](images/menus/veille-clair.png)
 
-1. En 4.9.2, ouvrir **THÈME / HORAIRES**, choisir clair ou sombre et l'alternance horaire souhaitée. Le rétroéclairage reste fixe, sans PWM ni variation. Les versions antérieures peuvent encore proposer THÈME / LUMINOSITÉ.
+1. Ouvrir **THÈME / HORAIRES**, choisir clair ou sombre et l'alternance horaire souhaitée. Pour la luminosité, ouvrir la page Web de l’écran, lien **Luminosité avancée** : essayer un niveau 30 secondes, puis le confirmer. Une case ajoute le réglage dans le menu Écran.
 2. Ouvrir **VEILLE HORAIRE** : activer l'option, saisir les heures du premier créneau et la durée de réveil, puis activer le second créneau si nécessaire. Les horaires peuvent traverser minuit. Toucher **ENREGISTRER**.
 3. Si l'écran devient noir à heure fixe, vérifier cette page. Un contact confirmé le réveille temporairement pendant la durée prévue, 60 secondes par défaut. Le premier toucher sert uniquement au réveil ; relâcher avant de toucher une commande.
 
-**À vérifier :** En 4.9.2, la veille désactive le LCD et éteint le rétroéclairage ; le tactile, les lectures et l'accès Web restent actifs. Sans heure valide, l'écran reste allumé. Voir le [guide de veille](GUIDE_VEILLE_HORAIRE.md), notamment pour les essais matériels attendus.
+**À vérifier :** Pendant la veille, le tactile, les lectures et l'accès Web restent actifs. Sans heure valide, l'écran reste allumé. En version 6, **VUES DE L’ACCUEIL** choisit les vues affichées. Voir le [guide de veille](GUIDE_VEILLE_HORAIRE.md).
 
 <!-- pagebreak -->
 
@@ -551,13 +557,13 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 
 **Chemin :** Réglages > Système.
 
-![Mise à jour, sauvegarde, diagnostic et réglages avancés.](images/menus/navigation-group-5-light.png)
+![Mise à jour, sauvegarde, diagnostic, réglages avancés et remise à zéro.](images/menus/remise-a-zero-menu-sombre.png)
 
 1. **SAUVEGARDE DES RÉGLAGES** ouvre l’accès local pour exporter le JSON. Garder une copie avant une mise à jour ou un changement important.
-2. **DIAGNOSTIC / AIDE** permet de relever l’état des connexions et les lectures. Conserver le message précis, la version et la référence de l’onduleur.
+2. **DIAGNOSTIC / AIDE** ouvre l’état des connexions et des lectures sur la page Web. À partir de la 6.1.10, **Télécharger le rapport SAV** crée un fichier texte à envoyer à l’assistance, sans mot de passe, nom de réseau ni numéro de série.
 3. **RÉGLAGES AVANCÉS** concerne les registres et coefficients. Ne les modifier qu’après identification de la cartographie et sauvegarde.
 
-**À vérifier :** En 4.9.2, l’export inclut aussi les jetons et clés des passerelles PV5-PV8 et la famille Sofar. Garder ce fichier privé ; il ne contient ni le mot de passe Wi-Fi ni les identifiants Web, ni les CSV de la carte SD. Une réussite de connexion ne valide pas tous les registres ni toutes les commandes.
+**À vérifier :** L’export des réglages inclut les jetons et clés des passerelles PV5-PV8 et la famille Sofar. Garder ce fichier privé ; il ne contient ni le mot de passe Wi-Fi ni les identifiants Web, ni les CSV de la carte SD. Une réussite de connexion ne valide pas tous les registres ni toutes les commandes.
 
 <!-- pagebreak -->
 
@@ -565,14 +571,14 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 
 **Chemin :** Réglages > Système > Mise à jour.
 
-![Page actuelle de mise à jour : version installée 4.9.2, écran à jour.](images/menus/github-ota-light.png)
+![Page de mise à jour : version installée et état de la vérification.](images/menus/github-ota-light.png)
 ![Recherche automatique activée : contrôle périodique, installation toujours manuelle.](images/menus/github-ota-auto-on-light.png)
 
-1. Exporter les réglages. Vérifier le Wi-Fi, l’heure et l’alimentation, puis toucher **VÉRIFIER SUR GITHUB**.
+1. Exporter les réglages. Vérifier le Wi-Fi, l’heure et l’alimentation, puis toucher **VÉRIFIER SUR GITHUB** (écran 4 Mo) ou **VÉRIFIER LA MISE À JOUR** (écran 16 Mo).
 2. Lire la version réellement proposée. Si elle convient, toucher **INSTALLER** puis confirmer. Un scintillement pendant l’installation est normal.
-3. Attendre le redémarrage sans couper l’alimentation. Vérifier ensuite la version, le logger et les mesures. Une OTA compatible conserve les réglages.
+3. Attendre le redémarrage sans couper l’alimentation, puis, à partir de la 6.1.10, [répondre à la question affichée](#41-répondre-à-la-question-après-une-mise-à-jour). Une mise à jour compatible conserve les réglages.
 
-**À vérifier :** La recherche automatique est désactivée par défaut ; l’activer est facultatif. La capture montre une simulation de contrôle, sans téléchargement ni installation réelle. Le logiciel de l’écran ne met à jour ni l’onduleur ni le logger. Le lien [téléchargements](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) reste celui des binaires publics.
+**À vérifier :** La recherche automatique est désactivée par défaut ; l’activer est facultatif. La capture montre une simulation de contrôle, sans téléchargement ni installation réelle. Le logiciel de l’écran ne met à jour ni l’onduleur ni le logger. Fichiers publiés : [écran 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest), [écran 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo/releases/latest).
 
 <!-- pagebreak -->
 
@@ -580,11 +586,11 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 
 **Chemin :** Page Web locale > Mise à jour OTA.
 
-1. Utiliser uniquement le fichier **_OTA.bin** adapté à l’écran et à son partitionnement. Ni ZIP, ni bootloader, ni partitions, ni image USB fusionnée dans ce formulaire.
+1. Sur un écran 4 Mo, utiliser uniquement le fichier **_OTA.bin**. Un écran 16 Mo se met à jour depuis son menu, sans fichier à envoyer. Ni ZIP, ni bootloader, ni partitions, ni image USB fusionnée dans ce formulaire.
 2. Pour un écran vierge ou une récupération USB, utiliser le pack fourni pour ce matériel. Décompresser tout le ZIP avant INSTALLER.bat ; un effacement complet peut supprimer les réglages.
-3. En cas de problème, relever la version, l’onduleur, le logger, le réseau et le message. Joindre des photos simultanées du LCD et de Deye Monitor pour une mesure incohérente.
+3. En cas de problème, relever la version, l’onduleur, le logger, le réseau et le message. Joindre des photos simultanées du LCD et de Moniteur Énergie pour une mesure incohérente.
 
-**À vérifier :** Les guides ne constituent pas une annonce de disponibilité d’une version. Pour les détails : [FAQ](FAQ_ECRAN.md), [DL1000B](GUIDE_DL1000B_MODBUS_TCP.md), [prévision](GUIDE_PREVISION_SOLAIRE.md), [sources / microSD](GUIDE_MICRO_SD_SOFAR.md), [correction Tempo 4.8.10](NOTES_4.8.10.md).
+**À vérifier :** Pour les détails : [FAQ](FAQ_ECRAN.md), [DL1000B](GUIDE_DL1000B_MODBUS_TCP.md), [prévision](GUIDE_PREVISION_SOLAIRE.md), [sources / microSD](GUIDE_MICRO_SD_SOFAR.md), [correction Tempo 4.8.10](NOTES_4.8.10.md).
 
 <!-- pagebreak -->
 
@@ -674,4 +680,49 @@ En **4.9.2**, choisir aussi **V2C Trydan / Pro** pour son pilotage local ou **Te
 2. Vérifier la référence dans **MON ONDULEUR**. **VOIR MESURES** permet de comparer PV, batterie, maison et réseau au LCD de l’onduleur.
 3. Cocher la comparaison seulement après l’avoir faite. **TERMINER** devient disponible quand les connexions et lectures requises sont valides.
 
-**À vérifier :** Les captures montrent des états simulés. **PLUS TARD** reporte le parcours ; une sauvegarde réussie ne prouve pas à elle seule que les mesures sont justes.
+**À vérifier :** Les captures montrent des états simulés en version 4. **PLUS TARD** reporte le parcours ; une sauvegarde réussie ne prouve pas à elle seule que les mesures sont justes. En version 6, l’assistant de mise en service remplace cette fenêtre et enchaîne les mêmes étapes.
+
+<!-- pagebreak -->
+
+## 41. Répondre à la question après une mise à jour
+
+**Chemin :** affichage automatique après le redémarrage.
+
+![Question posée après une mise à jour.](images/menus/question-mise-a-jour-sombre.png)
+![Confirmation avant de revenir à l’ancienne version.](images/menus/retour-ancienne-version-sombre.png)
+
+1. Regarder si les mesures arrivent et si le tactile répond, puis toucher **OK, GARDER CETTE VERSION**.
+2. En cas de problème, toucher **REVENIR A L'ANCIENNE VERSION**, puis **REVENIR ET REDEMARRER**. Les réglages sont conservés.
+3. Sans réponse, la version est gardée après 90 secondes. Si elle plante avant, l’écran revient seul à la précédente et l’indique sur la page **Mise à jour**.
+
+**À vérifier :** Ne pas couper le courant avant d’avoir répondu, sinon la mise à jour est annulée. Cette question existe à partir de la version 6.1.10. Elle ne s’affiche pas après une installation par USB.
+
+<!-- pagebreak -->
+
+## 42. Remettre les réglages à zéro
+
+**Chemin :** Réglages > Système > Remise à zéro (à partir de la 6.1.10).
+
+![Ce qui est effacé et ce qui est conservé.](images/menus/remise-a-zero-page-sombre.png)
+![Question affichée après trois coupures de courant.](images/menus/remise-a-zero-question-sombre.png)
+
+1. Exporter les réglages, puis maintenir le bouton rouge **3 secondes**. L’écran redémarre sur la première mise en route. La page Web propose la même action dans **Système > Sauvegarde** : taper **EFFACER**.
+2. Sans accès aux menus, couper et remettre le courant **3 fois de suite**, avec moins de 10 secondes allumé à chaque fois. L’écran demande alors confirmation.
+3. **ANNULER : GARDER MES REGLAGES** quitte sans rien effacer. Sans réponse, l’écran démarre normalement après 60 secondes.
+
+**À vérifier :** La version installée, la carte microSD et les réglages de l’onduleur sont conservés, ainsi que l’activation. Pour un problème de Wi-Fi ou de logger, corriger seulement ce réglage.
+
+<!-- pagebreak -->
+
+## 43. Utiliser le mode démo
+
+**Chemin :** Réglages > Système > Mode démo (à partir de la 6.1.10).
+
+![Choix de l’installation simulée.](images/menus/mode-demo-sombre.png)
+![Tableau de bord en mode démo.](images/menus/accueil-demo-sombre.png)
+
+1. Choisir l’ensoleillement, la puissance, la consommation, la batterie et la borne, puis toucher **ACTIVER LA DEMO**.
+2. Le Wi-Fi et toutes les commandes sont arrêtés pendant la démo. Les vrais réglages sont conservés.
+3. Pour revenir, maintenir **MODE DEMO** 2 secondes sur l’accueil, puis toucher **PASSER EN REEL**.
+
+**À vérifier :** Toutes les valeurs affichées en démo sont fictives. Le mode démo est refusé pendant une recharge anticipée ou une mise à jour.
