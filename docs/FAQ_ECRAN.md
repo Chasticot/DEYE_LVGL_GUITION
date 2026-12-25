@@ -2,7 +2,7 @@
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
-**Édition du 23 décembre 2026, version 6.1.10 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Nouveautés](NOUVEAUTES.md).
+**Édition du 25 décembre 2026, version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Nouveautés](NOUVEAUTES.md).
 
 Les réponses distinguent les fonctions disponibles, les retours de fonctionnement et les matériels qui restent à tester. Un essai réussi sur un modèle ne valide pas toutes ses révisions ni toutes les fonctions.
 
@@ -23,6 +23,7 @@ Les réponses distinguent les fonctions disponibles, les retours de fonctionneme
 | Pourquoi la liaison coupe ou le cloud perd des données ? | [Stabilité et fréquence](#liaison-instable) |
 | Pourquoi une valeur ou un total est faux ? | [Mesures et GEN](#mesures-et-production) |
 | Comment activer les courbes solaires et l’alternance ? | [Prévision solaire](#prevision-solaire) |
+| Comment afficher ses économies en euros ? | [Économies](#economies) |
 | Comment mettre à jour ou récupérer un écran ? | [OTA et USB](#mise-a-jour) |
 | Mon écran est-il en version 4 ou 6 ? Comment passer en version 6 ? | [Version 4 et version 6](#serie) |
 | Que répondre après une mise à jour ? | [Garder ou annuler](#question-maj) |
@@ -52,7 +53,7 @@ Non. L’écran interroge localement le logger de l’onduleur et affiche ses me
 
 ### Est-ce du temps réel ?
 
-Les données s’actualisent périodiquement. Un rythme d’environ **3 à 5 secondes** a été constaté sur une liaison Ethernet testée ; ce n’est pas une cadence garantie pour tous les loggers et toutes les mesures. Le délai varie avec la qualité réseau, les blocs lus et les réglages. Le cloud a sa propre fréquence et peut afficher un instant différent.
+Les données s’actualisent périodiquement. À partir de la 6.1.19, l’écran relit les puissances toutes les 5 secondes environ et renvoie sa demande après 1,5 seconde si le logger ne répond pas ; les compteurs du jour suivent toutes les 15 secondes environ. Sur les versions précédentes, un rythme d’environ **3 à 5 secondes** a été constaté sur une liaison Ethernet testée ; ce n’est pas une cadence garantie pour tous les loggers et toutes les mesures. Le délai varie avec la qualité réseau, les blocs lus et les réglages. Le cloud a sa propre fréquence et peut afficher un instant différent.
 
 ### L’écran remplace-t-il l’application Deye ou commande-t-il tout l’onduleur ?
 
@@ -302,6 +303,15 @@ Pour un problème de Wi-Fi ou de logger, corriger seulement ce réglage : une re
 ### Pourquoi le QR code ne lance-t-il pas la mise à jour ?
 
 Le QR **DOC / GITHUB** ouvre la documentation sur le téléphone. Il ne déclenche pas une installation. Utiliser la vérification puis **INSTALLER** sur l’écran, ou le formulaire OTA d’un écran 4 Mo.
+
+<a id="economies"></a>
+### Comment afficher ses économies en euros ?
+
+À partir de la version 6.1.19, sur un écran 16 Mo : vérifier le contrat dans **Réglages > Pilotage > Tarifs / Tempo**, puis ouvrir **Réglages > Énergie > Économies en euros**, activer l’affichage et saisir ses prix du kWh. [Étapes en images](GUIDE_UTILISATEUR_V3.md#44-suivre-ses-économies-en-euros).
+
+### Pourquoi le montant diffère-t-il de ma facture ?
+
+C’est une estimation, faite avec les compteurs de l’onduleur et les prix saisis. L’abonnement n’est pas compté. Avant l’activation de l’option, l’écran ne connaît pas l’heure de chaque kWh : cette partie est comptée à un prix moyen. Si l’écart est important, vérifier les prix, le contrat et les couleurs Tempo.
 
 <a id="prevision-solaire"></a>
 ## Prévision solaire

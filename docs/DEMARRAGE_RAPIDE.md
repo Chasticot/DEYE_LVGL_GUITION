@@ -1,6 +1,6 @@
 # Moniteur Énergie - Les premières mesures
 
-**Fiche de démarrage rapide - 23 décembre 2026.** Wi-Fi, logger, vérification : les seuls réglages nécessaires pour commencer. [Fiche PDF à imprimer](pdf/DEMARRAGE_RAPIDE.pdf) · [Pas à pas en images](DEMARRAGE_SIMPLE.md).
+**Fiche de démarrage rapide - 25 décembre 2026.** Wi-Fi, logger, vérification : les seuls réglages nécessaires pour commencer. [Fiche PDF à imprimer](pdf/DEMARRAGE_RAPIDE.pdf) · [Pas à pas en images](DEMARRAGE_SIMPLE.md).
 
 [Voir la fenêtre de premier démarrage](images/demarrage/premier-demarrage.png) : capture du simulateur avec configuration vierge, pas un essai sur installation réelle.
 

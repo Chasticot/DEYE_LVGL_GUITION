@@ -4,7 +4,7 @@
 
 **Première utilisation ou blocage ?** [Commencer par le parcours débutant illustré](DEMARRAGE_SIMPLE.md) · [PDF pas à pas](pdf/DEMARRAGE_SIMPLE.pdf).
 
-**Documentation mise à jour le 23 décembre 2026 pour la version 6.1.10. Dernière version des écrans 4 Mo : 4.10.4.** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md) · [Guide complet des menus](GUIDE_UTILISATEUR_V3.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf).
+**Documentation mise à jour le 25 décembre 2026 pour la version 6.1.19. Dernière version des écrans 4 Mo : 4.10.4.** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md) · [Guide complet des menus](GUIDE_UTILISATEUR_V3.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf).
 
 Le guide suit les six rubriques des menus : Installation, Énergie, Pilotage, Réseau / Heure, Écran et Système. Les captures sont rendues par le logiciel de l’écran avec des données d’exemple.
 
@@ -250,7 +250,7 @@ Ouvrir **RÉGLAGES** puis choisir la rubrique :
 | Menu | Utilisation |
 | --- | --- |
 | **INSTALLATION** | Onduleur, logger, sources PV1 à PV8 et passerelles. |
-| **ÉNERGIE** | Production par source, prévision solaire, historique et microSD. |
+| **ÉNERGIE** | Production par source, prévision solaire, historique et microSD ; économies en euros à partir de la 6.1.19. |
 | **PILOTAGE** | Borne de recharge, tarifs, Time of Use, anticipation batterie et relais. |
 | **RÉSEAU / HEURE** | Wi-Fi, réseau local, date, heure et fuseau. |
 | **ÉCRAN** | Thème et horaires, veille et réveil tactile, luminosité si elle est activée, vues de l’accueil en version 6. |
@@ -321,7 +321,7 @@ Pour conserver une copie des réglages, utiliser l’**export de configuration J
 
 ## Mettre l’écran à jour
 
-La version actuelle est la **6.1.10** (écran 16 Mo). La **4.10.4** est la dernière version des écrans 4 Mo : elle ne reçoit plus de nouvelles fonctions, seulement une correction si un problème l’exige. Le numéro affiché dans **Réglages > Système > Mise à jour** commence par **4** ou par **6**. Un écran en version 4 [passe en version 6 par USB](#passer-de-la-version-4-à-la-version-6). L’écran 10,1 pouces se met à jour par USB, avec l’assistance.
+La version actuelle est la **6.1.19** (écran 16 Mo). La **4.10.4** est la dernière version des écrans 4 Mo : elle ne reçoit plus de nouvelles fonctions, seulement une correction si un problème l’exige. Le numéro affiché dans **Réglages > Système > Mise à jour** commence par **4** ou par **6**. Un écran en version 4 [passe en version 6 par USB](#passer-de-la-version-4-à-la-version-6). L’écran 10,1 pouces se met à jour par USB, avec l’assistance.
 
 [Nouveautés](NOUVEAUTES.md) · [Parcours illustré](GUIDE_UTILISATEUR_V3.md#33-mettre-à-jour-le-logiciel-de-lécran) · [Fichiers 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) · [Fichiers 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo/releases/latest)
 

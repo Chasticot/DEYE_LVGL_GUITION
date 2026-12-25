@@ -14,7 +14,7 @@ L’écran interroge l’onduleur sur le réseau local, à travers son logger. I
 | --- | --- | --- | --- |
 | Définition | 480 × 480 | 1280 × 800 | 480 × 480 |
 | Mémoire utilisée | 16 Mo | 16 Mo | 4 Mo |
-| Version actuelle | **6.1.10** | fournie par l’assistance | **4.10.4**, dernière version |
+| Version actuelle | **6.1.19** | fournie par l’assistance | **4.10.4**, dernière version |
 | Évolution | nouvelles fonctions | nouvelles fonctions | corrections seulement |
 | Mise à jour | par Wi-Fi, depuis l’écran | par USB, avec l’assistance | passer en version 6, par USB |
 | Fichiers | [Dépôt 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo) | fournis par l’assistance | [Fichiers 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) |
@@ -30,11 +30,12 @@ Le numéro affiché dans **Réglages → Système → Mise à jour** commence pa
 - **Ajouter d’autres sources solaires** : jusqu’à quatre passerelles de micro-onduleurs ou onduleurs secondaires (PV5 à PV8), dont Hoymiles, APsystems, Enphase et Sofar. [Matériels et limites](docs/GUIDE_MICRO_SD_SOFAR.md)
 - **Piloter la recharge de la voiture** : VE-Tronic WB-01 avec sa passerelle, [V2C Trydan / Pro](docs/GUIDE_V2C_TRYDAN_BETA.md), borne Deye SUN-EVSE (bêta). La [Tesla Gen 3 Wi-Fi](docs/GUIDE_TESLA_GEN3_WIFI.md) est suivie sans être commandée.
 - **Gérer les tarifs et la batterie** : heures creuses, couleurs Tempo, tableau Time of Use de l’onduleur, charge anticipée avant une journée peu ensoleillée ou un jour rouge.
+- **Voir ses économies en euros** (version 6, en option) : aujourd’hui, ce mois-ci et depuis le début, avec un contrat Base, heures creuses ou Tempo.
 - **Commander un relais** sur les écrans 4 pouces qui en ont un, avec une ou deux conditions.
 - **Garder l’historique** sur carte microSD et le consulter depuis un téléphone.
 - **Se régler depuis un navigateur** : la page Web de l’écran reprend les réglages, les sauvegardes et le diagnostic.
 
-La version 6 ajoute les vues Maison solaire, Flux en direct et Journée solaire, un assistant de mise en service, la borne Deye en LoRa + Wi-Fi, la remise à zéro depuis le menu et un mode démo. [Comparer les versions](docs/NOUVEAUTES.md#ce-que-contient-chaque-série)
+La version 6 ajoute les économies en euros, les vues Maison solaire, Flux en direct et Journée solaire, un assistant de mise en service, la borne Deye en LoRa + Wi-Fi, la remise à zéro depuis le menu et un mode démo. [Comparer les versions](docs/NOUVEAUTES.md#ce-que-contient-chaque-série)
 
 <!-- galerie-sombre-debut -->
 ## Le projet en images — mode sombre

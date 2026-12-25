@@ -1,6 +1,6 @@
 # Moniteur Énergie - Guide utilisateur illustré
 
-**Édition du 23 décembre 2026 - version 6.1.10 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
+**Édition du 25 décembre 2026 - version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
 
 La 4.10.4 est la dernière version des écrans 4 Mo. Les nouvelles fonctions demandent le [passage en version 6](MISE_A_JOUR_ECRAN_GITHUB.md#passer-de-la-version-4-à-la-version-6), par USB, avec une configuration neuve.
 
@@ -14,7 +14,7 @@ Mettre en route l’écran, comprendre les mesures et retrouver chaque réglage 
 
 [Guide en PDF](pdf/GUIDE_UTILISATEUR_V3.pdf) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Questions fréquentes](FAQ_ECRAN.md).
 
-**Les illustrations sont des captures de l’interface LVGL avec des données simulées, pas des photos prises sur une installation réelle.** Les adresses, numéros, dates, consignes et versions affichés sont des exemples. Utiliser les informations de votre propre installation. Les captures claires viennent de la 4.9.2 ; les captures sombres des chapitres 18, 27, 32 et 41 à 43 viennent du logiciel de décembre 2026. La présentation peut donc varier légèrement.
+**Les illustrations sont des captures de l’interface LVGL avec des données simulées, pas des photos prises sur une installation réelle.** Les adresses, numéros, dates, consignes et versions affichés sont des exemples. Utiliser les informations de votre propre installation. Les captures claires viennent de la 4.9.2 ; les captures sombres des chapitres 18, 27, 32 et 41 à 44 viennent du logiciel de décembre 2026. La présentation peut donc varier légèrement.
 
 Les menus visibles dépendent de la version installée, du modèle et de la borne choisis. Surveiller le premier cycle de recharge anticipée : une consigne relue ne prouve pas un courant réel de charge.
 
@@ -78,6 +78,7 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 - [41. Répondre à la question après une mise à jour](#41-répondre-à-la-question-après-une-mise-à-jour)
 - [42. Remettre les réglages à zéro](#42-remettre-les-réglages-à-zéro)
 - [43. Utiliser le mode démo](#43-utiliser-le-mode-démo)
+- [44. Suivre ses économies en euros](#44-suivre-ses-économies-en-euros)
 
 <!-- pagebreak -->
 
@@ -242,7 +243,7 @@ L’écran doit disposer de l’alimentation prévue par sa notice. Il n’a pas
 
 1. **PRODUCTION PAR SOURCE** explique les puissances réellement mesurées.
 2. **PRÉVISION SOLAIRE** affiche une estimation et donne accès aux réglages de l’installation.
-3. **HISTORIQUE / CARTE SD** permet de revoir les mesures et de gérer leur conservation.
+3. **HISTORIQUE / CARTE SD** permet de revoir les mesures et de gérer leur conservation. À partir de la 6.1.19, **ÉCONOMIES EN EUROS** ouvre [l’option du chapitre 44](#44-suivre-ses-économies-en-euros).
 
 **À vérifier :** Une prévision est une estimation, distincte des mesures de l’onduleur. Les écrans de démonstration ne prédisent pas votre production.
 
@@ -726,3 +727,18 @@ Choisir **V2C Trydan / Pro** pour son pilotage local ou **Tesla Gen 3 Wi-Fi** po
 3. Pour revenir, maintenir **MODE DEMO** 2 secondes sur l’accueil, puis toucher **PASSER EN REEL**.
 
 **À vérifier :** Toutes les valeurs affichées en démo sont fictives. Le mode démo est refusé pendant une recharge anticipée ou une mise à jour.
+
+<!-- pagebreak -->
+
+## 44. Suivre ses économies en euros
+
+**Chemin :** Réglages > Énergie > Économies en euros (à partir de la 6.1.19, écran 16 Mo).
+
+![Option et prix du kWh, contrat heures creuses.](images/menus/economies-prix-sombre.png)
+![Vue Économies : montant du mois et détail.](images/menus/economies-mois-sombre.png)
+
+1. Vérifier d’abord le contrat dans **Pilotage > Tarifs / Tempo**. Activer **Afficher les economies**, saisir les prix TTC du kWh, puis enregistrer. Contrat Base : laisser **HC** vide. Tempo : saisir au moins les prix HP des trois couleurs.
+2. Le montant du jour apparaît sur les vues de l’accueil. La vue **Économies**, accessible en faisant glisser l’accueil, propose **Jour**, **Mois** et **Total**.
+3. **COMPTEURS PRECEDENTS** ajoute au total les kWh d’avant une remise à zéro de l’onduleur, ou d’un ancien onduleur. Le jour et le mois ne changent pas.
+
+**À vérifier :** Les montants sont une estimation, à partir des compteurs de l’onduleur et des prix saisis. Modifier les prix quand le contrat change. Option indisponible avec un onduleur Sofar ou des registres personnalisés.

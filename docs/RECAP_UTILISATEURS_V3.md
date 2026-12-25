@@ -1,6 +1,6 @@
 # Moniteur Énergie - Mémo de démarrage
 
-**Édition du 23 décembre 2026 - version 6.1.10 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
+**Édition du 25 décembre 2026 - version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
@@ -61,7 +61,7 @@ Depuis 4.8.9, les mesures microSD sont regroupées avant écriture, environ tout
 ![Choix de la borne en version 4 ; Aucune désactive la fonction.](images/menus/bornes-choix-4.10.png)
 
 1. **Pilotage > Borne de recharge > Activation / tarifs** : choisir le matériel, enregistrer et attendre le redémarrage. Pour WB01, renseigner ensuite l’IP de sa passerelle.
-2. Les horaires de **Tarifs / Tempo** sont distincts des six plages **Time of Use** de l’onduleur.
+2. Les horaires de **Tarifs / Tempo** sont distincts des six plages **Time of Use** de l’onduleur. À partir de la 6.1.19, **Énergie > Économies en euros** affiche les économies, une fois les prix du kWh saisis.
 3. **Batterie / anticipation** concerne la batterie de la maison. L’option est désactivée par défaut ; vérifier TOU, SOC, heure et plages HC avant activation.
 
 La recherche IP de V2C/Tesla est automatique ; choisir dans la liste si plusieurs bornes répondent. V2C propose le pilotage local, Tesla Wi-Fi le suivi uniquement. La borne **Deye Wi-Fi** seule est en bêta. En version 6, préférer **Deye LoRa + Wi-Fi**, pilotée par l’onduleur.
