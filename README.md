@@ -14,7 +14,7 @@ L’écran interroge l’onduleur sur le réseau local, à travers son logger. I
 | --- | --- | --- | --- |
 | Définition | 480 × 480 | 1280 × 800 | 480 × 480 |
 | Mémoire utilisée | 16 Mo | 16 Mo | 4 Mo |
-| Version actuelle | **6.1.19** | fournie par l’assistance | **4.10.4**, dernière version |
+| Version actuelle | **6.1.21** | fournie par l’assistance | **4.10.4**, dernière version |
 | Évolution | nouvelles fonctions | nouvelles fonctions | corrections seulement |
 | Mise à jour | par Wi-Fi, depuis l’écran | par USB, avec l’assistance | passer en version 6, par USB |
 | Fichiers | [Dépôt 16 Mo](https://github.com/Chasticot/Moniteur-Energie-OTA-16Mo) | fournis par l’assistance | [Fichiers 4 Mo](https://github.com/Chasticot/DEYE_LVGL_GUITION/releases/latest) |

@@ -1,6 +1,6 @@
 # Moniteur Énergie - Nouveautés depuis la 4.9.2
 
-Cette page regroupe ce qui a changé entre la **4.9.2** (16 novembre 2026) et la version actuelle, la **6.1.19** (écran 16 Mo). La **4.10.4** est la dernière version des écrans 4 Mo.
+Cette page regroupe ce qui a changé entre la **4.9.2** (16 novembre 2026) et la version actuelle, la **6.1.21** (écran 16 Mo). La **4.10.4** est la dernière version des écrans 4 Mo.
 
 [Mettre à jour](MISE_A_JOUR_ECRAN_GITHUB.md#mettre-lécran-à-jour) · [Guide des menus](GUIDE_UTILISATEUR_V3.md) · [Questions fréquentes](FAQ_ECRAN.md)
 
@@ -10,10 +10,11 @@ Les images sont rendues par le logiciel de l’écran avec des données simulée
 
 Le numéro affiché dans **Réglages → Système → Mise à jour** commence par **4** pour un écran 4 Mo ou par **6** pour un écran 16 Mo.
 
-| Fonction | 4.10.4 (4 Mo) | 6.1.19 (16 Mo) |
+| Fonction | 4.10.4 (4 Mo) | 6.1.21 (16 Mo) |
 | --- | --- | --- |
 | Économies en euros (en option) | Non | Oui |
 | Puissances relues toutes les 5 secondes environ | Non | Oui |
+| Reprise rapide des mesures après une coupure du logger LSW | Non | Oui |
 | Question « L’écran fonctionne correctement ? » après une mise à jour | Non | Oui |
 | Remise à zéro des réglages depuis le menu | Non | Oui |
 | Rapport d’assistance | Non | Oui |
@@ -55,6 +56,12 @@ Les montants sont une **estimation**, calculée avec les compteurs de l’ondule
 L’écran relit les puissances toutes les **5 secondes environ** avec un logger LSW, et renvoie sa demande après 1,5 seconde quand le logger ne répond pas. Avant, une seule réponse perdue pouvait figer l’affichage plus de dix secondes : sur l’installation d’essai, où plusieurs appareils partagent le même logger, les puissances changeaient en moyenne toutes les 16 à 23 secondes. Les autres appareils reliés au logger n’y sont pas ralentis.
 
 Les compteurs du jour et la borne Deye sont relus toutes les 15 secondes environ. Il n’y a rien à régler.
+
+## Une reprise plus rapide après une coupure du logger (version 6.1.21)
+
+Quand un logger LSW ne répond plus pendant environ une minute, l’écran recherche son adresse sur le réseau, au cas où la box lui en aurait donné une autre. Avant, cette recherche pouvait arrêter les mesures 3 à 5 minutes, même si le logger était revenu entre-temps. L’écran réessaie maintenant l’adresse connue avant et pendant la recherche, et reprend les mesures dès que le logger répond. Il n’y a rien à régler.
+
+Cette version supprime aussi un arrêt rare au démarrage, après lequel l’écran redémarrait seul.
 
 ## Des mises à jour plus sûres (version 6)
 

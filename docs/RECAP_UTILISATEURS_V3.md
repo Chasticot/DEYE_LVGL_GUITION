@@ -1,6 +1,6 @@
 # Moniteur Énergie - Mémo de démarrage
 
-**Édition du 25 décembre 2026 - version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
+**Édition du 26 décembre 2026 - version 6.1.21 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 

@@ -1,6 +1,6 @@
 # Moniteur Énergie - Guide utilisateur illustré
 
-**Édition du 25 décembre 2026 - version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
+**Édition du 26 décembre 2026 - version 6.1.21 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** [Nouveautés depuis la 4.9.2](NOUVEAUTES.md).
 
 La 4.10.4 est la dernière version des écrans 4 Mo. Les nouvelles fonctions demandent le [passage en version 6](MISE_A_JOUR_ECRAN_GITHUB.md#passer-de-la-version-4-à-la-version-6), par USB, avec une configuration neuve.
 

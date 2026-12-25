@@ -2,7 +2,7 @@
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
-**Édition du 25 décembre 2026 - version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Pour les débutants, à partir des difficultés rencontrées en assistance. Les chemins suivent les menus récents ; les anciens noms sont indiqués lorsque nécessaire.
+**Édition du 26 décembre 2026 - version 6.1.21 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Pour les débutants, à partir des difficultés rencontrées en assistance. Les chemins suivent les menus récents ; les anciens noms sont indiqués lorsque nécessaire.
 
 [Version PDF](pdf/DEMARRAGE_SIMPLE.pdf) · [Tous les menus en images](GUIDE_UTILISATEUR_V3.md) · [Questions fréquentes](FAQ_ECRAN.md).
 

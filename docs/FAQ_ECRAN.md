@@ -2,7 +2,7 @@
 
 **Pour commencer :** [Fiche rapide Wi-Fi + logger](DEMARRAGE_RAPIDE.md) · [Une page à imprimer](pdf/DEMARRAGE_RAPIDE.pdf).
 
-**Édition du 25 décembre 2026, version 6.1.19 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Nouveautés](NOUVEAUTES.md).
+**Édition du 26 décembre 2026, version 6.1.21 (écran 16 Mo) et version 4.10.4 (écran 4 Mo).** Réponses actualisées à partir des échanges d’assistance. Les fonctions et menus dépendent de la version installée. [Guide pas à pas](MISE_A_JOUR_ECRAN_GITHUB.md) · [Mémo de démarrage](RECAP_UTILISATEURS_V3.md) · [Nouveautés](NOUVEAUTES.md).
 
 Les réponses distinguent les fonctions disponibles, les retours de fonctionnement et les matériels qui restent à tester. Un essai réussi sur un modèle ne valide pas toutes ses révisions ni toutes les fonctions.
 
@@ -197,7 +197,7 @@ Une réponse Modbus ne prouve pas l’identité du logger. Dans **RESULTATS**, i
 
 ### Après une coupure, l’IP du logger a changé. Est-ce normal ?
 
-Le DHCP de la box peut attribuer une autre adresse. Préférer une réservation DHCP pour la stabiliser. Avec **LSW/V5**, le vrai numéro du logger doit être enregistré pour permettre sa récupération automatique après perte durable de liaison. Cette récupération d’IP est distincte de la reconnexion Wi-Fi et ne s’applique pas automatiquement aux modes LSE/DL1000B TCP. Pour ces derniers, vérifier IP et port.
+Le DHCP de la box peut attribuer une autre adresse. Préférer une réservation DHCP pour la stabiliser. Avec **LSW/V5**, le vrai numéro du logger doit être enregistré pour permettre sa récupération automatique après perte durable de liaison. À partir de la 6.1.21, l’écran réessaie d’abord l’adresse connue, puis toutes les 15 secondes pendant la recherche : si le logger est revenu à la même adresse, les mesures reprennent sans attendre la fin. Cette récupération d’IP est distincte de la reconnexion Wi-Fi et ne s’applique pas automatiquement aux modes LSE/DL1000B TCP. Pour ces derniers, vérifier IP et port.
 
 <a id="liaison-instable"></a>
 ## Liaison instable et application cloud
